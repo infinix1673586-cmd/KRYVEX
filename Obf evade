@@ -1,0 +1,360 @@
+-- obf GK HUB VM > https://discord.gg/Ugssja4wqQ
+--[[ คำเตือนด้านลิขสิทธิ์: การแกะ ถอดรหัส หรือดัดแปลงโค้ด OBF ของผู้อื่นโดยไม่ได้รับอนุญาต เป็นการละเมิดสิทธิ์และทรัพย์สินทางปัญญาของเจ้าของผลงาน (GK HUB) ]]
+return(function(...)local LMAO_lol_2,SKILL_ISSUE_haha_33,HAHA_lol_261,RIP_BOZO_lmao_72,EZ_CLAP_nope_129,GKHUB_LOL_lmao_333,SKILL_ISSUE_trap_189,NO_SOURCE_lol_284,WHO_ASKED_ez_171,RIP_BOZO_haha_46,LMAO_nope_106,NO_SOURCE_trap_206,GKHUB_LOL_bro_151,EZ_CLAP_xd_103,NO_SOURCE_fake_232,BRUH_lmao_68,XD_gg_238,CRY_MORE_lmao_321,GOTCHA_lmao_324;local NOT_TODAY_lol_271={"gjDfV44KDbrcR_wRhPhO-ABJoQVhDYJGJd6oRpXz1w7srxqNzJwd58baTeUBzQbUb-ssPX7FYs5VwsfqY3ZhFFjNe7iEHQ8ns1uG9W8F31yBZnkFsQEw-UxtrnscYQKYBVCJz00V0G_7X9b7GePjLLldwdU2BDw7v38iuVp-_j_Lzffe5fCAslDRxLe6-HdS97iBcBdbt1WM_y8teqS_hfb5FbfumBCStjdZdM_NNXHvbBDI_7jpq9Kht2Q_HfktSztPcGqhn06W1Q9ElfKyv6JBPDMJ2vmaut5I_xMEqRUaefvueeNTGG5c2Ut23mrUI58g5VLPko9n5mb2VsN0vcJiphyEoYKjcLvTAZyPaOF7uchMXYDAAuGZYNzSO8QH6dxPuedTZ_XZva5MEipR0AYx8CxPBYEqXyOQmVhUc02","rgHr7iwDylZU697MySYHrxL5UXMV8opgWViK-8wvJon8jxwU0UEemaouA2opJslAjk-l0wcxb7Q4YHIjX-lp3YJPqEnvzO_zcBlB-8XvBl4X9w4EJtgIYqacCWx7MVmgZIWhuKk5Sc19W-BkrWUb7lWExqIYl0WitgaI9BTJIt_c-NQN3bl510YeJHbNu9SMrLKzB4WMtP462U_t8i19dWqc_7vKSpYIrBzw4gOJ21kO2n1JhUlKVzY_pSO_bA6dCTXeHqzDnM6KZEEutm0KGI7LbwI202OIr21CD8JStFHSXfaX2g4aZfI7ifvCrw4-idv13enjQ-RBtfiTPKAufTe_nzuDHZwFDMDQ3b2arBhJYDQsb3xzcfzYFyuKObH5adA2LCReGeBjpmLaJsiMXdK1ZDlDsT1MgNhsGidUenY","-oXHkpirUKX8a7MbMXCAN45mWlI_zaVgZvFa9qUBWKcsoW18dFlYmy8bKC4L83U9re8HvSM9xScqXwOK0aIOK-kxQJ--drwdkf4pRfippr6k8AAe0ectZywBAQkC7e_LTaxB6XqeUtKFByXbh6vdWGKs4184MfQguoacxWJpFTPhPwq24A93iEu6vIPm0-tkMDjUsBndQujaXVfJqNeFZZXqkcd9vDR2Q96VbSJNKRl9eHGfph6Uca4AnvL-AfjAOcODcEKvtsRZOKsQP3DWf4aG8aU6fO2X7HMbJUcUSGU89oPgwbeLv46_-ZtmjTkFR8TjydGMoSElqQFbEm4cDAHTTnU32KdMr0ImpaPD9_x-p__5dxon2r2pcJ0b2oss6u5Z6UEfqygkOLG3de5TBKsJv6yEhoLgqdbaAgnJtHN","UqVytKOB-BlbspOgNW_TBTpduzcPF-s_es9ega6ifjkjfbQO0f8__I3Tkh7Y_1Ah27sN68BHa4wiuEAHlkpw4GZHTp3fnJMcq_Qhe6K8FVpecKaxv8-CuhBqwHLPXnk1lsMyJqvKEEIKIqjjH315BZIqQU7g2bBzR4he-qxN-XM1-JoVkIxaIFfXcBF90lQvbckwAp_ilT_1sO6AU7J4YID8LIDSqeJ7dz-30RVSedf2K0q6qBYWw-GWeTauHa4WJDddDqAC6GcgPsgkV-wM7WlHYqciUCLsjSpF5bx85sl3xNKWu1fMLzgdXr_VJCNf-n5xfj2gaLqWCAlIQU4SzgSmVr7jfvh2r_BV4WiiO8Zo4RYB2FNN3OVP7lfCdg_zox42I-Kxfo2DABc9EBiVAXgxtglBJmuYJcNG_Y0NYPX","qG0refArOqpQfU5oRbJbFG-vH5tO2jkSZQRNN9PTh5DuGrASw8k10oCwvUcaO1IMBFEunRriM9wrJEFJileUgZuhE14RUro_DBJCevX8ZmHpj_grPA6-8bJ2kgw_ZWnWianV-5SyzkFvy1u09SNTOjJbYKVHY4yITX8y_GKJY7zRhaW9ireoYq45FpIa-hrlWP64J9lrMcDVnNoNE6UPm0H84N7Ral-WzGv3d9taDy_MjP0I2URdLtpD943IXqybTEsXfbRoNtOvzu1E4KvQB6mJRd5k_lngCblbYHJIJfRKjo5P42Y4cq-jeeRVNEu3EaqTBxmmXJ6CoaMsXpm_-W_p6ABI2LWhU0D5I7eLIto0_oRB_nzHcvnRyinEd7jWWlRCw1PVzxvN3tnGZEe45bDidCxAgWE2apkXojN63","9-ZWpoY4R8Byc-SWAqusbNC2hM9Mm3bNoWAxbyMZWRInhos1CdICby454rdPJciPGw5qxJGBPVDrwzdyNTghXGRUmW9LWTy0m0jVTfidDxkds47OLrBbVVoHXTtTWqcg-S8zxwc5OG_GpOcsbY3ftAeI8zbqY6ELZbrGaEh1jyYwOspMsuYrwbslbq_dydlavQdUKUv_1Qjq6WMkQd5rB1YhM1X_kIOZWjpxNF52BQu-eK-u1Nlz8YNQGmXVZh8_wV94oaFiZV4MN9cN11vTN55SPXYBXQvvAXhY4W6jFJPpEx8st-b5LAxVbeSzOWGBlBClKcKLP6Csyg6w7xD403lKkgK8wtOGzaGB3Rvd_zJ5UpNbXJj1pwzfFZajzmpOrA2urNWlQe4CXpz4RBquiWiNPl05h93E0P0akXLFGvN"};local GG_EZ_haha_294={(1*(0*180+163)-(1*84+27)),((1842-687)-(1563-466)),(0*(447-314)+(2205-2142)),(2*(0*187+38)-1),(1*(5103-4905)-(0*245+120)),(1*(4636-4524)-24)};SKILL_ISSUE_haha_33="f8deJoXSV5BQL4qhnNw3ziMkaZbcv-2_OgYA9T0UyE61WKtsjlRHmxCGrIpu7FPD";HAHA_lol_261={};RIP_BOZO_lmao_72={-0x1f21,-0x3b2b,-0x30f0,-0x7d7a,-0x3caf,-0x2044,-0x105a,-0x7b95,-0x4e7e,-0x4fa1,-0x5aff,-0x542d,-0x7401,-0x1c7a,-0x7585,-0x2ae0,-0xcf1,-0x2f6c,-0x35dd,-0x3459,-0x51e7,-0x4443,-0x4991,-0x1c19,-0x12a0,-0x234c,-0x1485,-0x1fe3,-0x2592,-0x2777,-0x172c,-0x8c6,-0x63b6,-0x70f9,-0x6293,-0x419c,-0x5e07,-0x5bc1,-0xf37,-0x10bb,-0x2839,-0x927,-0x23ad,-0x671f,-0x6c0c,-0x1cdb,-0x4b76,-0x5b60,-0x659b,-0x1d9d};local HEHE_lmao_70={};for SKILL_ISSUE_lmao_59=0,15 do for NO_SOURCE_bro_154=0,15 do local XD_trap_186,NICE_TRY_gg_239,LMAO_lmao_54,FAKE_KEY_gg_247=0,1,SKILL_ISSUE_lmao_59,NO_SOURCE_bro_154;for _=1,4 do local TRY_AGAIN_haha_309,KEEP_TRYING_trap_196=LMAO_lmao_54%2,FAKE_KEY_gg_247%2;if TRY_AGAIN_haha_309~=KEEP_TRYING_trap_196 then XD_trap_186=XD_trap_186+NICE_TRY_gg_239 end;LMAO_lmao_54=(LMAO_lmao_54-TRY_AGAIN_haha_309)/2;FAKE_KEY_gg_247=(FAKE_KEY_gg_247-KEEP_TRYING_trap_196)/2;NICE_TRY_gg_239=NICE_TRY_gg_239*2 end;HEHE_lmao_70[SKILL_ISSUE_lmao_59*16+NO_SOURCE_bro_154]=XD_trap_186 end end;local function CRY_MORE_bro_139(SKILL_ISSUE_lmao_59,NO_SOURCE_bro_154)local HAHA_lmao_53,EZ_CLAP_ez_181=SKILL_ISSUE_lmao_59%16,NO_SOURCE_bro_154%16;return HEHE_lmao_70[HAHA_lmao_53*16+EZ_CLAP_ez_181]+HEHE_lmao_70[((SKILL_ISSUE_lmao_59-HAHA_lmao_53)/16)*16+((NO_SOURCE_bro_154-EZ_CLAP_ez_181)/16)]*16 end;local CRY_MORE_haha_295=unpack or table.unpack;local RIP_BOZO_nope_124=table.clear;local LMAO_lol_262={[1]=function(HAHA_gg_235,GG_EZ_lmao_60,HAHAHA_trap_204,WHO_ASKED_gg_249)HAHA_gg_235[GG_EZ_lmao_60]=HAHAHA_trap_204[WHO_ASKED_gg_249]end,[2]=function(HAHAHA_trap_204,WHO_ASKED_gg_249,XD_fake_212)HAHAHA_trap_204[WHO_ASKED_gg_249]=XD_fake_212 end};local function OOF_TRAP_fake_225(...)
+return select("#",...),{...};
+end;local function KEEP_TRYING_lol_274()local CRY_MORE_trap_191=NO_SOURCE_trap_206[XD_gg_238];XD_gg_238=XD_gg_238+1;return CRY_MORE_trap_191 end;local function FAKE_KEY_xd_91()local TRY_AGAIN_lol_23=0;local LOL_trap_182=1;while true do local NO_SOURCE_bro_154=NO_SOURCE_trap_206[XD_gg_238];XD_gg_238=XD_gg_238+1;if NO_SOURCE_bro_154<(1*(1905-1827)+(1821-1771)) then return TRY_AGAIN_lol_23+NO_SOURCE_bro_154*LOL_trap_182 end;TRY_AGAIN_lol_23=TRY_AGAIN_lol_23+(NO_SOURCE_bro_154-((2742-2126)-(2028-1540)))*LOL_trap_182;LOL_trap_182=LOL_trap_182*((11*142-57)-(6*217+75)) end end;local function GKHUB_LOL_xd_99()local GOTCHA_nope_116=FAKE_KEY_xd_91();if GOTCHA_nope_116%2==1 then return -math.floor((GOTCHA_nope_116+1)/2)else return math.floor(GOTCHA_nope_116/2)end end;local function KEEP_TRYING_bro_144()local HAHA_haha_287=GKHUB_LOL_xd_99();local GKHUB_LOL_ez_177={};for CANT_DEOBF_lmao_71=1,HAHA_haha_287 do GKHUB_LOL_ez_177[CANT_DEOBF_lmao_71]=NO_SOURCE_trap_206[XD_gg_238+CANT_DEOBF_lmao_71-1]end;XD_gg_238=XD_gg_238+HAHA_haha_287;return GKHUB_LOL_ez_177 end;local KEEP_TRYING_haha_300,HAHAHA_nope_126,BRUH_trap_198,SKILL_ISSUE_gg_241,FAKE_KEY_fake_221,LOL_lmao_52=string.char,string.byte,table.concat,math.floor,pcall,setmetatable;local GKHUB_LOL_trap_203={__metatable=false};local NOT_TODAY_lmao_323={__mode="v",__metatable=false};local LMAO_gg_236=LOL_lmao_52({},GKHUB_LOL_trap_203);function NO_SOURCE_fake_232(CRY_MORE_fake_217,NO_SOURCE_lmao_336,HAHA_lol_1,...)
+local RIP_BOZO_lol_20=(GKHUB_LOL_lmao_333+SKILL_ISSUE_trap_189*3+NO_SOURCE_lol_284*7+WHO_ASKED_ez_171*11+GOTCHA_lmao_324*17)%((71538-3969)-(66*31+2));local function BRUH_lmao_68()CRY_MORE_lmao_321=CRY_MORE_lmao_321+1;local BRUH_lol_16=CRY_MORE_lmao_321;local HAHAHA_bro_152=RIP_BOZO_lol_20;local GOTCHA_gg_246=GKHUB_LOL_xd_99();local HAHA_fake_209=GKHUB_LOL_xd_99();local NOPE_nope_110=LOL_lmao_52({},GKHUB_LOL_trap_203);local FAKE_KEY_bro_143=LOL_lmao_52({},GKHUB_LOL_trap_203);for CANT_DEOBF_lmao_71=1,HAHA_fake_209 do local KEEP_TRYING_ez_170=KEEP_TRYING_lol_274();FAKE_KEY_bro_143[CANT_DEOBF_lmao_71]=KEEP_TRYING_ez_170;if KEEP_TRYING_ez_170==1 then NOPE_nope_110[CANT_DEOBF_lmao_71]={GKHUB_LOL_xd_99(),GKHUB_LOL_xd_99()}elseif KEEP_TRYING_ez_170==2 or KEEP_TRYING_ez_170==3 then NOPE_nope_110[CANT_DEOBF_lmao_71]=KEEP_TRYING_bro_144()elseif KEEP_TRYING_ez_170==4 then NOPE_nope_110[CANT_DEOBF_lmao_71]=((GKHUB_LOL_xd_99()%13)==7)end end;local GKHUB_LOL_haha_47=GKHUB_LOL_xd_99();local NOT_TODAY_lmao_63=LOL_lmao_52({},GKHUB_LOL_trap_203);for CANT_DEOBF_lmao_71=1,GKHUB_LOL_haha_47 do NOT_TODAY_lmao_63[CANT_DEOBF_lmao_71]={GKHUB_LOL_xd_99(),GKHUB_LOL_xd_99(),GKHUB_LOL_xd_99(),GKHUB_LOL_xd_99()}end;local WHO_ASKED_fake_223=GKHUB_LOL_xd_99();local NOPE_trap_188=LOL_lmao_52({},GKHUB_LOL_trap_203);for CANT_DEOBF_lmao_71=1,WHO_ASKED_fake_223 do NOPE_trap_188[CANT_DEOBF_lmao_71]={KEEP_TRYING_lol_274()==1,GKHUB_LOL_xd_99()}end;local GKHUB_LOL_fake_229=GKHUB_LOL_xd_99();local XD_nope_108=GKHUB_LOL_xd_99();local OOF_TRAP_ez_173=((GKHUB_LOL_lmao_333%((1*216+57)*(11*21+9)+1))*16+(SKILL_ISSUE_trap_189%((70484-2009)-(7897-4943)))*7+(NO_SOURCE_lol_284%((3968*17-6)-(33*60-51)))*14+(WHO_ASKED_ez_171%((398*169+64)-(11*170-65)))*12+HAHAHA_bro_152*(1*(1*158-39)+(0*226+110))+BRUH_lol_16*(0*(2*86+73)+(1*143+36))+GKHUB_LOL_haha_47*(2*(2*118-102)-(1*74+21))+HAHA_fake_209*(3*(1*129-32)-(0*130+34))+WHO_ASKED_fake_223*((38*17+1)-(2*84-30))+XD_nope_108*(14*(4852-4798)+(1*165-124))+(10*23-23))%((772*89-73)-(174*18-18));local KEKW_lmao_55=CRY_MORE_bro_139(GKHUB_LOL_fake_229%((4383-1092)-(5118-2083)),(OOF_TRAP_ez_173%((3603-3222)*(3601-3429)-11))%((175*23-1)-(5016-1248)))+CRY_MORE_bro_139(SKILL_ISSUE_gg_241(GKHUB_LOL_fake_229/((19*244+50)-(5686-1256)))%(1*(3*83-65)+(1*119-47)),SKILL_ISSUE_gg_241((OOF_TRAP_ez_173%((1370-550)*(1967-1887)-(1*164-85)))/(2*(5*22-17)+(1*127-57)))%((12*83+25)-(4907-4142)))*(7*(0*93+37)-3);RIP_BOZO_lol_20=(RIP_BOZO_lol_20*((22*204+165)-(76*61-20))+KEKW_lmao_55*19+OOF_TRAP_ez_173*7+GKHUB_LOL_haha_47*13+HAHA_fake_209*5)%((4068-3571)*(2*126-120)-(0*212+83));local HAHA_nope_105=LOL_lmao_52({},GKHUB_LOL_trap_203);for CANT_DEOBF_lmao_71=1,XD_nope_108 do HAHA_nope_105[CANT_DEOBF_lmao_71]=BRUH_lmao_68()end;return LOL_lmao_52({BRUH_lol_16,GOTCHA_gg_246,NOPE_nope_110,FAKE_KEY_bro_143,NOT_TODAY_lmao_63,NOPE_trap_188,HAHA_nope_105,false,GKHUB_LOL_fake_229,HAHAHA_bro_152},GKHUB_LOL_trap_203)end;if not CRY_MORE_fake_217 then XD_gg_238=5;CRY_MORE_lmao_321=0;CRY_MORE_fake_217=BRUH_lmao_68();NO_SOURCE_trap_206=nil;LMAO_lol_2=nil;SKILL_ISSUE_haha_33=nil;HAHA_lol_261=nil;HEHE_lol_278=nil;LOL_lol_0=nil end;local BRUH_lol_16=CRY_MORE_fake_217[1];local LMAO_haha_288=LMAO_gg_236[BRUH_lol_16];if not LMAO_haha_288 then local NICE_TRY_bro_135=CRY_MORE_fake_217[5];local GKHUB_LOL_haha_47=#NICE_TRY_bro_135;local OOF_TRAP_ez_173=((GKHUB_LOL_lmao_333%((2595-2087)*(1*76+53)-11))*16+(SKILL_ISSUE_trap_189%((2679*26+10)-(8033-3890)))*7+(NO_SOURCE_lol_284%((2398*28-20)-(6*230+223)))*14+(WHO_ASKED_ez_171%((68205-1438)-(6214-4968)))*12+CRY_MORE_fake_217[10]*(2*(2*95-36)-(1*140-61))+BRUH_lol_16*((28*128-18)-(4433-1046))+GKHUB_LOL_haha_47*(2*(1*184-38)-(3278-3159))+#CRY_MORE_fake_217[3]*((163*27-25)-(50*83-31))+#CRY_MORE_fake_217[6]*(2*(3*97-40)+7)+#CRY_MORE_fake_217[7]*(6*(4*33+16)-(1*198-107))+((18*78-27)-(8*157-86)))%((2754-2453)*(4175-3958)+(468-264));CRY_MORE_fake_217[10]=nil;local KEKW_lol_3=(OOF_TRAP_ez_173*(0*(1*124-18)+(1*53-16))+GKHUB_LOL_haha_47*19)%((2491-1003)-(5055-3818));for BRO_STOP_haha_36=1,GKHUB_LOL_haha_47 do local GKHUB_LOL_bro_151=NICE_TRY_bro_135[BRO_STOP_haha_36];local TRY_AGAIN_fake_231=GKHUB_LOL_bro_151[1]-KEKW_lol_3;GKHUB_LOL_bro_151[1]=TRY_AGAIN_fake_231;GKHUB_LOL_bro_151[2]=GKHUB_LOL_bro_151[2]+(KEKW_lol_3%(1*(2*148-104)-(1*177-82)));GKHUB_LOL_bro_151[3]=GKHUB_LOL_bro_151[3]-(KEKW_lol_3%(3*(1*39-6)-10));GKHUB_LOL_bro_151[4]=GKHUB_LOL_bro_151[4]+(KEKW_lol_3%(0*(0*241+91)+(1*159-76)));KEKW_lol_3=(KEKW_lol_3*((6743-2750)-(23*170+10))+math.abs(TRY_AGAIN_fake_231)+BRO_STOP_haha_36*29)%(1*(2*132-129)+(3898-3782)) end;local NOPE_haha_32={};for BRO_STOP_haha_36=1,GKHUB_LOL_haha_47 do NOPE_haha_32[BRO_STOP_haha_36]=BRO_STOP_haha_36 end;local WHO_ASKED_bro_145=(NO_SOURCE_lol_284+BRUH_lol_16*((4558-3869)*(809-657)+1)+GKHUB_LOL_haha_47*(3*(0*212+156)+(0*54+41))+#CRY_MORE_fake_217[3]*((1*52+15)*(2323-2201)+17))%((762635*88-34)-(6750-3723));for BRO_STOP_haha_36=GKHUB_LOL_haha_47,2,-1 do WHO_ASKED_bro_145=(WHO_ASKED_bro_145*((278*186+131)-(15*224+208)))%((1802*193-72)*(1*106+87)+17);local TRY_AGAIN_trap_205=(WHO_ASKED_bro_145%BRO_STOP_haha_36)+1;NOPE_haha_32[BRO_STOP_haha_36],NOPE_haha_32[TRY_AGAIN_trap_205]=NOPE_haha_32[TRY_AGAIN_trap_205],NOPE_haha_32[BRO_STOP_haha_36]end;local NOT_TODAY_lmao_63=LOL_lmao_52({},GKHUB_LOL_trap_203);for BRO_STOP_haha_36=1,GKHUB_LOL_haha_47 do NOT_TODAY_lmao_63[NOPE_haha_32[BRO_STOP_haha_36]]=NICE_TRY_bro_135[BRO_STOP_haha_36]end;CRY_MORE_fake_217[5]=NOT_TODAY_lmao_63;local CANT_DEOBF_haha_45={};for CANT_DEOBF_lmao_71=1,((4546-2560)-(4952-3006)) do CANT_DEOBF_haha_45[CANT_DEOBF_lmao_71]=CANT_DEOBF_lmao_71 end;local KEEP_TRYING_nope_118=(GKHUB_LOL_lmao_333+BRUH_lol_16*((0*101+93)*(0*144+86)-(2256-2177))+GKHUB_LOL_haha_47*(1*(1*170-66)+27))%((67115900-2394)-(30*157-63));for CANT_DEOBF_lmao_71=(1*(2006-1944)-22),2,-1 do KEEP_TRYING_nope_118=(KEEP_TRYING_nope_118*((3*119+34)*(0*147+43)-6))%((599195*112-34)-(15*67-58));local TRY_AGAIN_trap_205=(KEEP_TRYING_nope_118%CANT_DEOBF_lmao_71)+1;CANT_DEOBF_haha_45[CANT_DEOBF_lmao_71],CANT_DEOBF_haha_45[TRY_AGAIN_trap_205]=CANT_DEOBF_haha_45[TRY_AGAIN_trap_205],CANT_DEOBF_haha_45[CANT_DEOBF_lmao_71]end;local KEKW_lmao_55=(OOF_TRAP_ez_173*17+GKHUB_LOL_haha_47*31+(1*(0*236+147)+(3993-3947)))%((22*28+3)*(3*34+4)-(1*101-8));for BRO_STOP_haha_36=1,GKHUB_LOL_haha_47 do local GKHUB_LOL_bro_151=NICE_TRY_bro_135[BRO_STOP_haha_36];KEKW_lmao_55=(KEKW_lmao_55*31+math.abs(GKHUB_LOL_bro_151[1])+math.abs(GKHUB_LOL_bro_151[2])+BRO_STOP_haha_36*13)%((281*237+218)-(6*210+34)) end;local GKHUB_LOL_fake_229=CRY_MORE_fake_217[9];CRY_MORE_fake_217[9]=nil;while (CRY_MORE_bro_139(KEKW_lmao_55%((36*132-109)-(52*86-85)),(OOF_TRAP_ez_173%((1195*58-36)-(26*142+61)))%((15*69+4)-(14*54+27)))+CRY_MORE_bro_139(SKILL_ISSUE_gg_241(KEKW_lmao_55/(2*(11*17+0)-(1419-1301)))%(2*(2*63-7)+18),SKILL_ISSUE_gg_241((OOF_TRAP_ez_173%((360*193-146)-(21*180+33)))/(3*(5*24-3)-(2074-1979)))%(5*(2*50-41)-(1399-1360)))*(4*(0*167+60)+16))~=GKHUB_LOL_fake_229 do KEKW_lmao_55=CRY_MORE_bro_139(KEKW_lmao_55%(3*(1*167-45)-(3*41-13)),(1*(5*31-7)+25))+1 end;local CRY_MORE_ez_165=CRY_MORE_fake_217[7];CRY_MORE_fake_217[7]=nil;LMAO_haha_288=LOL_lmao_52({CANT_DEOBF_haha_45,OOF_TRAP_ez_173,(OOF_TRAP_ez_173%19)+3,LOL_lmao_52({},GKHUB_LOL_trap_203),LOL_lmao_52({},GKHUB_LOL_trap_203),CRY_MORE_ez_165,(OOF_TRAP_ez_173*13+GKHUB_LOL_haha_47*7)%(7*(1*141-61)-(2353-2302)),LOL_lmao_52({},NOT_TODAY_lmao_323)},GKHUB_LOL_trap_203);LMAO_gg_236[BRUH_lol_16]=LMAO_haha_288 end;local HAHA_gg_235={};local GOTCHA_lol_272={};local OOF_TRAP_lmao_329=select("#",...);local GG_EZ_lol_268={...};for LOL_lol_260=1,CRY_MORE_fake_217[2]do HAHA_gg_235[LOL_lol_260]=GG_EZ_lol_268[LOL_lol_260]end;local BRO_STOP_lol_270=OOF_TRAP_lmao_329-CRY_MORE_fake_217[2];if BRO_STOP_lol_270<0 then BRO_STOP_lol_270=0 end;local KEEP_TRYING_lol_14=0;local KEKW_xd_81=CRY_MORE_fake_217[3];local KEEP_TRYING_gg_248=CRY_MORE_fake_217[4];local EZ_CLAP_gg_259=LMAO_haha_288[1];local CANT_DEOBF_trap_201=LMAO_haha_288[2];local GG_EZ_bro_138=LMAO_haha_288[3];local HAHA_trap_183=LMAO_haha_288[4];local GOTCHA_xd_90=LMAO_haha_288[5];local CRY_MORE_haha_35=LMAO_haha_288[6];local XD_lmao_316=LMAO_haha_288[7];local NICE_TRY_lmao_317=LMAO_haha_288[8];local BRUH_haha_302=CRY_MORE_fake_217[5];local GKHUB_LOL_haha_47=#BRUH_haha_302;local EZ_CLAP_xd_103=CRY_MORE_fake_217;local WHO_ASKED_haha_41={};local EZ_CLAP_nope_129=CRY_MORE_fake_217[8]or LOL_lmao_52({},{__index=function(_,WHO_ASKED_gg_249)local XD_fake_212=WHO_ASKED_haha_41[WHO_ASKED_gg_249];if XD_fake_212~=nil then return XD_fake_212 end;return NO_SOURCE_lmao_336[WHO_ASKED_gg_249]end,__newindex=function(_,WHO_ASKED_gg_249,XD_fake_212)WHO_ASKED_haha_41[WHO_ASKED_gg_249]=XD_fake_212;FAKE_KEY_fake_221(function()NO_SOURCE_lmao_336[WHO_ASKED_gg_249]=XD_fake_212 end)end,__metatable=false});CRY_MORE_fake_217[8]=EZ_CLAP_nope_129;local SKILL_ISSUE_fake_215=HAHA_lol_1;local BRO_STOP_nope_114=1;local GOTCHA_trap_194=0;if BRUH_lol_16==1 then local CRY_MORE_lmao_61=rawget(EZ_CLAP_nope_129,"__GKHUB_HONEYPOT_TEST__")and 1 or 0;if CRY_MORE_lmao_61==0 and string.dump and EZ_CLAP_nope_129.loadstring then local CANT_DEOBF_gg_253,TRY_AGAIN_gg_257=FAKE_KEY_fake_221(string.dump,EZ_CLAP_nope_129.loadstring);if CANT_DEOBF_gg_253 and type(TRY_AGAIN_gg_257)=="string" and (TRY_AGAIN_gg_257:find("intercept",1,true)or TRY_AGAIN_gg_257:find("captured",1,true)or TRY_AGAIN_gg_257:find("GKHUB_CHUNK",1,true)or TRY_AGAIN_gg_257:find("dump",1,true)) then CRY_MORE_lmao_61=1 end end;if CRY_MORE_lmao_61==0 and EZ_CLAP_nope_129.game~=nil and type(EZ_CLAP_nope_129.game)=="table" then local HAHAHA_fake_230=getmetatable and getmetatable(EZ_CLAP_nope_129.game);if type(HAHAHA_fake_230)=="table" and (HAHAHA_fake_230.__call~=nil or HAHAHA_fake_230.__gkhub_expr~=nil or (EZ_CLAP_nope_129.typeof~=nil and type(EZ_CLAP_nope_129.typeof)=="function")) then CRY_MORE_lmao_61=1 end end;if CRY_MORE_lmao_61~=0 and CRY_MORE_haha_35[2] then return NO_SOURCE_fake_232(CRY_MORE_haha_35[2],EZ_CLAP_nope_129,{},...) end end;local function GG_EZ_lol_8(NO_SOURCE_gg_258)local KEEP_TRYING_ez_170=KEEP_TRYING_gg_248[NO_SOURCE_gg_258];if KEEP_TRYING_ez_170~=3 then local CRY_MORE_trap_191=GOTCHA_xd_90[NO_SOURCE_gg_258];if CRY_MORE_trap_191~=nil then return CRY_MORE_trap_191 end end;local XD_lol_264=KEKW_xd_81[NO_SOURCE_gg_258];local XD_haha_30=(CANT_DEOBF_trap_201+NO_SOURCE_gg_258*(8*21-1))%((7*82-78)*(1*87+45)+(0*84+49));local CRY_MORE_trap_191;if KEEP_TRYING_ez_170==1 then CRY_MORE_trap_191=(XD_lol_264[1]-CRY_MORE_bro_139(XD_lol_264[2],XD_haha_30%((16*183+63)-(19*139+94))))-(XD_haha_30%((4538-4477)*(2*91-54)-(1*122-85)));GOTCHA_xd_90[NO_SOURCE_gg_258]=CRY_MORE_trap_191;KEKW_xd_81[NO_SOURCE_gg_258]=nil elseif KEEP_TRYING_ez_170==2 then local LOL_lmao_312={};local GOTCHA_bro_142=XD_haha_30;local LMAO_trap_184=(XD_haha_30*(3*(0*184+88)-7)+((13*98+41)-(7*180-171)))%((72226-1811)-(5647-753));for LOL_lol_260=1,#XD_lol_264 do GOTCHA_bro_142=(GOTCHA_bro_142*((7*171-11)-(44*23-7))+LMAO_trap_184+LOL_lol_260*(0*(2*164-155)+(1363-1250)))%((16*151+104)*26+1);LMAO_trap_184=(LMAO_trap_184*((6273-3772)-(6158-3914))+GOTCHA_bro_142)%((99*47+27)*14+1);local BRO_STOP_haha_296=(GOTCHA_bro_142+LMAO_trap_184)%((33*64+13)-(14*126+110));local BRUH_lol_276=(XD_lol_264[LOL_lol_260]-BRO_STOP_haha_296+(1*(1*155-12)+(3167-3054)))%((5463-3244)-(82*24-5));LOL_lmao_312[LOL_lol_260]=string.char(BRUH_lol_276);LMAO_trap_184=(LMAO_trap_184+BRUH_lol_276*28)%((4*195-83)*(3275-3181)+3) end;CRY_MORE_trap_191=tonumber(BRUH_trap_198(LOL_lmao_312));GOTCHA_xd_90[NO_SOURCE_gg_258]=CRY_MORE_trap_191;KEKW_xd_81[NO_SOURCE_gg_258]=nil elseif KEEP_TRYING_ez_170==3 then local KEKW_fake_211=NICE_TRY_lmao_317[NO_SOURCE_gg_258];if KEKW_fake_211~=nil then return KEKW_fake_211 end;local RIP_BOZO_fake_228=HAHA_trap_183[-NO_SOURCE_gg_258]or 0;HAHA_trap_183[-NO_SOURCE_gg_258]=RIP_BOZO_fake_228+1;local LOL_bro_130={};for LOL_lol_260=1,#XD_lol_264 do LOL_bro_130[LOL_lol_260]=(XD_lol_264[LOL_lol_260]-RIP_BOZO_fake_228*29+((6*184-126)*(0*238+67)+10))%(1*(3191-3038)+(0*108+103));XD_lol_264[LOL_lol_260]=(XD_lol_264[LOL_lol_260]+29)%(2*(1*197-29)-(3*33-19)) end;XD_lol_264=LOL_bro_130;local LOL_lmao_312={};local GOTCHA_bro_142=XD_haha_30;local LMAO_trap_184=(XD_haha_30*(1*(1*122+109)+26)+((41*120-11)-(20*233+23)))%((10*189+37)*(1*158-124)+3);for LOL_lol_260=1,#XD_lol_264 do GOTCHA_bro_142=(GOTCHA_bro_142*(1*(0*229+106)+(1*46+29))+LMAO_trap_184+LOL_lol_260*((7672-3226)-(8162-3829)))%((15*29-15)*(2836-2680)+1);LMAO_trap_184=(LMAO_trap_184*(7*(2*23-12)+19)+GOTCHA_bro_142)%((8*39+25)*(4*62-53)-(4000-3806));local BRO_STOP_haha_296=(GOTCHA_bro_142+LMAO_trap_184)%((2555-1245)-(29*36+15));local BRUH_lol_276=(XD_lol_264[LOL_lol_260]-BRO_STOP_haha_296+(2*(1907-1754)-(1*135-85)))%(1*(3*89-78)+(660-593));LOL_lmao_312[LOL_lol_260]=string.char(BRUH_lol_276);LMAO_trap_184=(LMAO_trap_184+BRUH_lol_276*28)%((25*46+20)*(4476-4420)+1) end;local SKILL_ISSUE_bro_137=((CANT_DEOBF_trap_201*(0*(2*184-118)+(493-450))+(NO_SOURCE_lol_284%(1*(0*226+180)+(1*152-81)))*19+(WHO_ASKED_ez_171%((101*49+11)-(70*68-51)))*31+NO_SOURCE_gg_258*(0*(3*75-49)+(4007-3940))+GKHUB_LOL_haha_47*13)%(3*(3310-3250)+(1*53+6)))+11;for LOL_lol_260=1,#LOL_lmao_312 do LOL_lmao_312[LOL_lol_260]=KEEP_TRYING_haha_300(CRY_MORE_bro_139(HAHAHA_nope_126(LOL_lmao_312[LOL_lol_260]),(SKILL_ISSUE_bro_137+LOL_lol_260*13)%(2*(6*24+18)-(5056-4988))))end;local NOT_TODAY_nope_115=BRUH_trap_198(LOL_lmao_312);NICE_TRY_lmao_317[NO_SOURCE_gg_258]=NOT_TODAY_nope_115;return NOT_TODAY_nope_115 elseif KEEP_TRYING_ez_170==4 then CRY_MORE_trap_191=XD_lol_264;GOTCHA_xd_90[NO_SOURCE_gg_258]=CRY_MORE_trap_191;KEKW_xd_81[NO_SOURCE_gg_258]=nil end;return CRY_MORE_trap_191 end;while BRO_STOP_nope_114<=GKHUB_LOL_haha_47 do GOTCHA_trap_194=GOTCHA_trap_194+1;if GOTCHA_trap_194>=(7*(2*126-47)+(2*38-11)) then GOTCHA_trap_194=0;if debug and debug.gethook and debug.gethook()~=nil then while GOTCHA_trap_194>=0 do GOTCHA_trap_194=CRY_MORE_bro_139(GOTCHA_trap_194%((7*149+57)-(5*144+124)),(1*(0*205+112)+(1*164-103)))+1 end end;if RIP_BOZO_nope_124 then RIP_BOZO_nope_124(NICE_TRY_lmao_317)else for WHO_ASKED_gg_249 in pairs(NICE_TRY_lmao_317)do NICE_TRY_lmao_317[WHO_ASKED_gg_249]=nil end end end;local CANT_DEOBF_lmao_71=BRO_STOP_nope_114;BRO_STOP_nope_114=BRO_STOP_nope_114+1;local TRY_AGAIN_fake_231=BRUH_haha_302[CANT_DEOBF_lmao_71];local LOL_ez_156=HAHA_trap_183[CANT_DEOBF_lmao_71]or 0;local NOPE_fake_214=((CANT_DEOBF_lmao_71*((30*126+49)-(7522-3730))+CANT_DEOBF_trap_201)%((22*150-76)-(70*43+15)))+5;local KEKW_haha_29,KEKW_lmao_315,NOPE_xd_84,NO_SOURCE_lmao_76=TRY_AGAIN_fake_231[1]-LOL_ez_156*NOPE_fake_214,TRY_AGAIN_fake_231[2]+LOL_ez_156*13,TRY_AGAIN_fake_231[3]-LOL_ez_156*17,TRY_AGAIN_fake_231[4]+LOL_ez_156*23;HAHA_trap_183[CANT_DEOBF_lmao_71]=LOL_ez_156+1;TRY_AGAIN_fake_231[1],TRY_AGAIN_fake_231[2],TRY_AGAIN_fake_231[3],TRY_AGAIN_fake_231[4]=TRY_AGAIN_fake_231[1]+NOPE_fake_214,TRY_AGAIN_fake_231[2]-13,TRY_AGAIN_fake_231[3]+17,TRY_AGAIN_fake_231[4]-23;for KEKW_trap_185=2,1,-1 do local HAHA_bro_131=((CANT_DEOBF_lmao_71*(KEKW_trap_185*28+14)+CANT_DEOBF_trap_201+KEKW_trap_185*(2*(2*97-4)-(1*144+45)))%((48*99+82)-(4752-169)))+1;KEKW_haha_29=KEKW_haha_29+(HAHA_bro_131%(9*17+14))-HEHE_lmao_70[(KEKW_lmao_315%7)*16+((CANT_DEOBF_lmao_71*3)%8)];KEKW_lmao_315=KEKW_lmao_315-(HAHA_bro_131%((3199-1346)-(14*131-120)))+HEHE_lmao_70[(NOPE_xd_84%13)*16+(KEKW_trap_185%8)];NOPE_xd_84=NOPE_xd_84+(HAHA_bro_131%((8536-3994)-(5020-659)))-HEHE_lmao_70[(NO_SOURCE_lmao_76%11)*16+(HAHA_bro_131%8)];NO_SOURCE_lmao_76=NO_SOURCE_lmao_76-(CRY_MORE_bro_139(HAHA_bro_131,(CANT_DEOBF_lmao_71+KEKW_trap_185)%(3*(2436-2319)-(1*153-58)))%(3*(4734-4671)-22))end;local CRY_MORE_lol_9=((CANT_DEOBF_lmao_71*(4*(0*194+47)-15)+GKHUB_LOL_haha_47*((8*168+90)-(28*49-39))+CANT_DEOBF_trap_201)%(3*(0*236+195)-(1*108-32)))+3;local SKILL_ISSUE_lmao_319=(CANT_DEOBF_lmao_71*7+CANT_DEOBF_trap_201+GKHUB_LOL_haha_47*13)%6;local NO_SOURCE_xd_102=KEKW_haha_29-CRY_MORE_lol_9-(SKILL_ISSUE_lmao_319*11);local GOTCHA_lmao_64=NO_SOURCE_xd_102%2;local NOPE_lmao_318=SKILL_ISSUE_gg_241((NO_SOURCE_xd_102-GOTCHA_lmao_64)/2)+1;local HAHAHA_ez_178=RIP_BOZO_lmao_72[EZ_CLAP_gg_259[NOPE_lmao_318]];local CANT_DEOBF_bro_149=(-HAHAHA_ez_178)%29;local HEHE_lol_18,NICE_TRY_haha_291,HEHE_haha_304=GG_EZ_bro_138+(CRY_MORE_lol_9%(0*(1*171-5)+(0*69+61)))+CANT_DEOBF_bro_149,GG_EZ_bro_138+(CRY_MORE_lol_9%(0*(1555-1478)+(3*18-1)))+CANT_DEOBF_bro_149,GG_EZ_bro_138+(CRY_MORE_lol_9%(1*(1*166-73)-(3848-3802)))+(CANT_DEOBF_bro_149%13);local GG_EZ_lmao_60,RIP_BOZO_bro_150,NO_SOURCE_trap_206;if SKILL_ISSUE_lmao_319==0 then GG_EZ_lmao_60=KEKW_lmao_315-HEHE_lol_18;RIP_BOZO_bro_150=NOPE_xd_84+NICE_TRY_haha_291;NO_SOURCE_trap_206=NO_SOURCE_lmao_76-HEHE_haha_304 elseif SKILL_ISSUE_lmao_319==1 then GG_EZ_lmao_60=KEKW_lmao_315-HEHE_lol_18;NO_SOURCE_trap_206=NOPE_xd_84-HEHE_haha_304;RIP_BOZO_bro_150=NO_SOURCE_lmao_76+NICE_TRY_haha_291 elseif SKILL_ISSUE_lmao_319==2 then RIP_BOZO_bro_150=KEKW_lmao_315+NICE_TRY_haha_291;GG_EZ_lmao_60=NOPE_xd_84-HEHE_lol_18;NO_SOURCE_trap_206=NO_SOURCE_lmao_76-HEHE_haha_304 elseif SKILL_ISSUE_lmao_319==3 then RIP_BOZO_bro_150=KEKW_lmao_315+NICE_TRY_haha_291;NO_SOURCE_trap_206=NOPE_xd_84-HEHE_haha_304;GG_EZ_lmao_60=NO_SOURCE_lmao_76-HEHE_lol_18 elseif SKILL_ISSUE_lmao_319==4 then NO_SOURCE_trap_206=KEKW_lmao_315-HEHE_haha_304;GG_EZ_lmao_60=NOPE_xd_84-HEHE_lol_18;RIP_BOZO_bro_150=NO_SOURCE_lmao_76+NICE_TRY_haha_291 else NO_SOURCE_trap_206=KEKW_lmao_315-HEHE_haha_304;RIP_BOZO_bro_150=NOPE_xd_84+NICE_TRY_haha_291;GG_EZ_lmao_60=NO_SOURCE_lmao_76-HEHE_lol_18 end;local BRUH_fake_224=(((CANT_DEOBF_lmao_71*((6308-2549)-(59*61+23))+CANT_DEOBF_trap_201)%(0*(3571-3485)+(1205-1142)))+1)*2+GOTCHA_lmao_64;
+if (HAHAHA_ez_178 > -0x1fe3) then
+    if (HAHAHA_ez_178 >= -0x172c) then
+        if (HAHAHA_ez_178 <= -0x10bb) then
+            if (HAHAHA_ez_178 <= -0x1485) then
+                if (HAHAHA_ez_178 > -0x172c) then
+                    if BRUH_fake_224%2==0 then HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]==HAHA_gg_235[NO_SOURCE_trap_206]) else HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]~=HAHA_gg_235[NO_SOURCE_trap_206]) end;
+                else
+                    if BRUH_fake_224%2==0 then HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]<HAHA_gg_235[NO_SOURCE_trap_206]) else HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]>=HAHA_gg_235[NO_SOURCE_trap_206]) end;
+                end;
+            else
+                if BRUH_fake_224%2==0 then HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]>=HAHA_gg_235[NO_SOURCE_trap_206]) else HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]<HAHA_gg_235[NO_SOURCE_trap_206]) end;
+            end;
+        else
+            if (HAHAHA_ez_178 >= -0xcf1) then
+                BRO_STOP_nope_114=GG_EZ_lmao_60-XD_lmao_316+NO_SOURCE_trap_206;
+            else
+                LMAO_lol_262[2](HAHA_gg_235[GG_EZ_lmao_60],GG_EZ_lol_8(RIP_BOZO_bro_150),HAHA_gg_235[NO_SOURCE_trap_206]);
+            end;
+        end;
+    else
+        if (HAHAHA_ez_178 >= -0x1c19) then
+            if NO_SOURCE_trap_206==1 then local KEKW_ez_159=GOTCHA_lol_272[GG_EZ_lmao_60];
+            if KEKW_ez_159 then KEKW_ez_159[1]={[1]=HAHA_gg_235[GG_EZ_lmao_60]};
+            KEKW_ez_159[2]=1;
+            GOTCHA_lol_272[GG_EZ_lmao_60]=nil end else HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]end;
+        else
+            if (HAHAHA_ez_178 >= -0x1c7a) then
+                HAHA_gg_235[GG_EZ_lmao_60]=GG_EZ_lol_8(RIP_BOZO_bro_150)-NO_SOURCE_trap_206;
+            else
+                if next(GOTCHA_lol_272)~=nil then for WHO_ASKED_gg_249,KEKW_ez_159 in pairs(GOTCHA_lol_272)do KEKW_ez_159[1]={[1]=HAHA_gg_235[WHO_ASKED_gg_249]};
+                KEKW_ez_159[2]=1 end end;
+                if RIP_BOZO_bro_150==0 then if RIP_BOZO_nope_124 then RIP_BOZO_nope_124(HAHA_gg_235)end;
+                return end;
+                if RIP_BOZO_bro_150==1 then local CRY_MORE_gg_243=HAHA_gg_235[GG_EZ_lmao_60];
+                if RIP_BOZO_nope_124 then RIP_BOZO_nope_124(HAHA_gg_235)end;
+                return CRY_MORE_gg_243 end;
+                local NO_SOURCE_nope_128=RIP_BOZO_bro_150;
+                if NO_SOURCE_nope_128==-1 then NO_SOURCE_nope_128=KEEP_TRYING_lol_14-GG_EZ_lmao_60+1;
+                if NO_SOURCE_nope_128<0 then NO_SOURCE_nope_128=0 end end;
+                local FAKE_KEY_haha_39={};
+                for LOL_lol_260=1,NO_SOURCE_nope_128 do FAKE_KEY_haha_39[LOL_lol_260]=HAHA_gg_235[GG_EZ_lmao_60+LOL_lol_260-1]end;
+                if RIP_BOZO_nope_124 then RIP_BOZO_nope_124(HAHA_gg_235)end;
+                return CRY_MORE_haha_295(FAKE_KEY_haha_39,1,NO_SOURCE_nope_128);
+            end;
+        end;
+    end;
+else
+    if (HAHAHA_ez_178 <= -0x4443) then
+        if (HAHAHA_ez_178 >= -0x5e07) then
+            if (HAHAHA_ez_178 <= -0x51e7) then
+                if (HAHAHA_ez_178 <= -0x5e07) then
+                    HAHA_gg_235[GG_EZ_lmao_60]=-HAHA_gg_235[RIP_BOZO_bro_150];
+                else
+                    if (HAHAHA_ez_178 > -0x542d) then
+                        if not HAHA_gg_235[GG_EZ_lmao_60] then BRO_STOP_nope_114=RIP_BOZO_bro_150-XD_lmao_316+NO_SOURCE_trap_206 end;
+                    else
+                        if (HAHAHA_ez_178 > -0x5aff) then
+                            if BRUH_fake_224%2==1 then HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]+GG_EZ_lol_8(NO_SOURCE_trap_206) else HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]-GG_EZ_lol_8(NO_SOURCE_trap_206) end;
+                        else
+                            HAHA_gg_235[GG_EZ_lmao_60]=EZ_CLAP_nope_129[RIP_BOZO_bro_150<0 and HAHA_gg_235[-RIP_BOZO_bro_150]or GG_EZ_lol_8(RIP_BOZO_bro_150)];
+                        end;
+                    end;
+                end;
+            else
+                if (HAHAHA_ez_178 > -0x4991) then
+                    HAHA_gg_235[GG_EZ_lmao_60]=not HAHA_gg_235[RIP_BOZO_bro_150];
+                else
+                    if (HAHAHA_ez_178 > -0x4e7e) then
+                        if BRUH_fake_224%2==1 then HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]~=HAHA_gg_235[NO_SOURCE_trap_206]) else HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]==HAHA_gg_235[NO_SOURCE_trap_206]) end;
+                    else
+                        if (HAHAHA_ez_178 >= -0x4e7e) then
+                            if BRUH_fake_224%2==0 then HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]-HAHA_gg_235[NO_SOURCE_trap_206] else HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]+HAHA_gg_235[NO_SOURCE_trap_206] end;
+                        else
+                            local OOF_TRAP_lol_277=HAHA_gg_235[GG_EZ_lmao_60];
+                            local LMAO_ez_158=RIP_BOZO_bro_150;
+                            if LMAO_ez_158==-1 then LMAO_ez_158=KEEP_TRYING_lol_14-GG_EZ_lmao_60;
+                            if LMAO_ez_158<0 then LMAO_ez_158=0 end end;
+                            if NO_SOURCE_trap_206==0 then if LMAO_ez_158==-2 then if type(OOF_TRAP_lol_277)=="function"then OOF_TRAP_lol_277(HAHA_gg_235[GG_EZ_lmao_60+1],HAHA_gg_235[GG_EZ_lmao_60+2])else next(OOF_TRAP_lol_277,HAHA_gg_235[GG_EZ_lmao_60+2])end elseif LMAO_ez_158==0 then OOF_TRAP_lol_277()elseif LMAO_ez_158==1 then OOF_TRAP_lol_277(HAHA_gg_235[GG_EZ_lmao_60+1])elseif LMAO_ez_158==2 then OOF_TRAP_lol_277(HAHA_gg_235[GG_EZ_lmao_60+1],HAHA_gg_235[GG_EZ_lmao_60+2])else OOF_TRAP_lol_277(CRY_MORE_haha_295(HAHA_gg_235,GG_EZ_lmao_60+1,GG_EZ_lmao_60+LMAO_ez_158))end;
+                            KEEP_TRYING_lol_14=GG_EZ_lmao_60-1 elseif NO_SOURCE_trap_206==1 then if LMAO_ez_158==-2 then if type(OOF_TRAP_lol_277)=="function"then HAHA_gg_235[GG_EZ_lmao_60]=OOF_TRAP_lol_277(HAHA_gg_235[GG_EZ_lmao_60+1],HAHA_gg_235[GG_EZ_lmao_60+2])else HAHA_gg_235[GG_EZ_lmao_60]=next(OOF_TRAP_lol_277,HAHA_gg_235[GG_EZ_lmao_60+2])end elseif LMAO_ez_158==0 then HAHA_gg_235[GG_EZ_lmao_60]=OOF_TRAP_lol_277()elseif LMAO_ez_158==1 then HAHA_gg_235[GG_EZ_lmao_60]=OOF_TRAP_lol_277(HAHA_gg_235[GG_EZ_lmao_60+1])elseif LMAO_ez_158==2 then HAHA_gg_235[GG_EZ_lmao_60]=OOF_TRAP_lol_277(HAHA_gg_235[GG_EZ_lmao_60+1],HAHA_gg_235[GG_EZ_lmao_60+2])else HAHA_gg_235[GG_EZ_lmao_60]=OOF_TRAP_lol_277(CRY_MORE_haha_295(HAHA_gg_235,GG_EZ_lmao_60+1,GG_EZ_lmao_60+LMAO_ez_158))end;
+                            KEEP_TRYING_lol_14=GG_EZ_lmao_60 else local BRO_STOP_lmao_322,FAKE_KEY_haha_39;
+                            if LMAO_ez_158==-2 then if type(OOF_TRAP_lol_277)=="function"then BRO_STOP_lmao_322,FAKE_KEY_haha_39=OOF_TRAP_fake_225(OOF_TRAP_lol_277(HAHA_gg_235[GG_EZ_lmao_60+1],HAHA_gg_235[GG_EZ_lmao_60+2]))else BRO_STOP_lmao_322,FAKE_KEY_haha_39=OOF_TRAP_fake_225(next(OOF_TRAP_lol_277,HAHA_gg_235[GG_EZ_lmao_60+2]))end elseif LMAO_ez_158==0 then BRO_STOP_lmao_322,FAKE_KEY_haha_39=OOF_TRAP_fake_225(OOF_TRAP_lol_277())elseif LMAO_ez_158==1 then BRO_STOP_lmao_322,FAKE_KEY_haha_39=OOF_TRAP_fake_225(OOF_TRAP_lol_277(HAHA_gg_235[GG_EZ_lmao_60+1]))elseif LMAO_ez_158==2 then BRO_STOP_lmao_322,FAKE_KEY_haha_39=OOF_TRAP_fake_225(OOF_TRAP_lol_277(HAHA_gg_235[GG_EZ_lmao_60+1],HAHA_gg_235[GG_EZ_lmao_60+2]))else BRO_STOP_lmao_322,FAKE_KEY_haha_39=OOF_TRAP_fake_225(OOF_TRAP_lol_277(CRY_MORE_haha_295(HAHA_gg_235,GG_EZ_lmao_60+1,GG_EZ_lmao_60+LMAO_ez_158)))end;
+                            if NO_SOURCE_trap_206==-1 then for LOL_lol_260=1,BRO_STOP_lmao_322 do HAHA_gg_235[GG_EZ_lmao_60+LOL_lol_260-1]=FAKE_KEY_haha_39[LOL_lol_260]end;
+                            KEEP_TRYING_lol_14=GG_EZ_lmao_60+BRO_STOP_lmao_322-1 else for LOL_lol_260=1,NO_SOURCE_trap_206 do HAHA_gg_235[GG_EZ_lmao_60+LOL_lol_260-1]=FAKE_KEY_haha_39[LOL_lol_260]end;
+                            KEEP_TRYING_lol_14=GG_EZ_lmao_60+NO_SOURCE_trap_206-1 end end;
+                        end;
+                    end;
+                end;
+            end;
+        else
+            if (HAHAHA_ez_178 > -0x70f9) then
+                HAHA_gg_235[GG_EZ_lmao_60]=GG_EZ_lol_8(RIP_BOZO_bro_150);
+            else
+                if (HAHAHA_ez_178 <= -0x7401) then
+                    if (HAHAHA_ez_178 <= -0x7585) then
+                        if BRUH_fake_224%2==0 then HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]-GG_EZ_lol_8(NO_SOURCE_trap_206) else HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]+GG_EZ_lol_8(NO_SOURCE_trap_206) end;
+                    else
+                        if BRUH_fake_224%2==1 then HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]<=HAHA_gg_235[NO_SOURCE_trap_206]) else HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]>HAHA_gg_235[NO_SOURCE_trap_206]) end;
+                    end;
+                else
+                    LMAO_lol_262[1](HAHA_gg_235,GG_EZ_lmao_60,HAHA_gg_235[RIP_BOZO_bro_150],HAHA_gg_235[NO_SOURCE_trap_206]);
+                end;
+            end;
+        end;
+    else
+        if (HAHAHA_ez_178 >= -0x2ae0) then
+            if (HAHAHA_ez_178 <= -0x2592) then
+                if (HAHAHA_ez_178 >= -0x2592) then
+                    HAHA_gg_235[GG_EZ_lmao_60]=#HAHA_gg_235[RIP_BOZO_bro_150];
+                else
+                    if (HAHAHA_ez_178 >= -0x2777) then
+                        LMAO_lol_262[1](HAHA_gg_235,GG_EZ_lmao_60,HAHA_gg_235[RIP_BOZO_bro_150],GG_EZ_lol_8(NO_SOURCE_trap_206));
+                    else
+                        if BRUH_fake_224%2==0 then HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]^HAHA_gg_235[NO_SOURCE_trap_206] else HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]%HAHA_gg_235[NO_SOURCE_trap_206] end;
+                    end;
+                end;
+            else
+                if (HAHAHA_ez_178 >= -0x1fe3) then
+                    if NO_SOURCE_trap_206==0 then HAHA_gg_235[GG_EZ_lmao_60]={}else for LOL_lol_260=0,KEEP_TRYING_lol_14-RIP_BOZO_bro_150 do HAHA_gg_235[GG_EZ_lmao_60][NO_SOURCE_trap_206+LOL_lol_260]=HAHA_gg_235[RIP_BOZO_bro_150+LOL_lol_260]end end;
+                else
+                    if (HAHAHA_ez_178 >= -0x2044) then
+                        local NOPE_haha_292=CRY_MORE_haha_35[RIP_BOZO_bro_150];
+                        local EZ_CLAP_bro_155=NOPE_haha_292[6];
+                        local KEKW_bro_133=LOL_lmao_52({},GKHUB_LOL_trap_203);
+                        for LOL_lol_260=1,#EZ_CLAP_bro_155 do local BRO_STOP_trap_192=EZ_CLAP_bro_155[LOL_lol_260];
+                        if BRO_STOP_trap_192[1]then local KEKW_ez_159=GOTCHA_lol_272[BRO_STOP_trap_192[2]];
+                        if not KEKW_ez_159 then KEKW_ez_159=LOL_lmao_52({HAHA_gg_235,BRO_STOP_trap_192[2]},GKHUB_LOL_trap_203);
+                        GOTCHA_lol_272[BRO_STOP_trap_192[2]]=KEKW_ez_159 end;
+                        KEKW_bro_133[LOL_lol_260]=KEKW_ez_159 else KEKW_bro_133[LOL_lol_260]=SKILL_ISSUE_fake_215[BRO_STOP_trap_192[2]]end end;
+                        HAHA_gg_235[GG_EZ_lmao_60]=function(...)return NO_SOURCE_fake_232(NOPE_haha_292,EZ_CLAP_nope_129,KEKW_bro_133,...)end;
+                    else
+                        if BRUH_fake_224%2==1 then HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]+HAHA_gg_235[NO_SOURCE_trap_206] else HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]-HAHA_gg_235[NO_SOURCE_trap_206] end;
+                    end;
+                end;
+            end;
+        else
+            if (HAHAHA_ez_178 <= -0x30f0) then
+                if (HAHAHA_ez_178 > -0x3459) then
+                    if BRUH_fake_224%2==1 then HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]>HAHA_gg_235[NO_SOURCE_trap_206]) else HAHA_gg_235[GG_EZ_lmao_60]=(HAHA_gg_235[RIP_BOZO_bro_150]<=HAHA_gg_235[NO_SOURCE_trap_206]) end;
+                else
+                    if (HAHAHA_ez_178 >= -0x3459) then
+                        if BRUH_fake_224%2==0 then HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]/HAHA_gg_235[NO_SOURCE_trap_206] else HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]*HAHA_gg_235[NO_SOURCE_trap_206] end;
+                    else
+                        if (HAHAHA_ez_178 <= -0x3caf) then
+                            if BRUH_fake_224%2==1 then HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]*HAHA_gg_235[NO_SOURCE_trap_206] else HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]/HAHA_gg_235[NO_SOURCE_trap_206] end;
+                        else
+                            local CANT_DEOBF_nope_123=SKILL_ISSUE_fake_215[RIP_BOZO_bro_150];
+                            HAHA_gg_235[GG_EZ_lmao_60]=CANT_DEOBF_nope_123[1][CANT_DEOBF_nope_123[2]];
+                        end;
+                    end;
+                end;
+            else
+                if BRUH_fake_224%2==0 then HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]%HAHA_gg_235[NO_SOURCE_trap_206] else HAHA_gg_235[GG_EZ_lmao_60]=HAHA_gg_235[RIP_BOZO_bro_150]^HAHA_gg_235[NO_SOURCE_trap_206] end;
+            end;
+        end;
+    end;
+end;
+end end;local HEHE_lol_278={(1*(2*62+36)-(1*133-30)),(2*(3749-3678)-10),(2*(1*136-95)-16),(3*(3032-2988)-25),(2*(2*145-139)-(0*173+131)),((15*142-12)-(40*48+7)),(2*(4*30-18)-(1*199-125)),(12*20-15),(2*(1459-1390)-(2*46-37)),(1*(3*44+15)+0),((24*124-99)-(13*208+136)),(3*(2*30-19)-10)};local function GG_EZ_xd_86(SKILL_ISSUE_lmao_59,NO_SOURCE_bro_154)local XD_trap_186=((1118-1053)*(2*87-77)-7);for LOL_lol_260=1,#HEHE_lol_278 do XD_trap_186=(XD_trap_186*31+HEHE_lol_278[LOL_lol_260]+(SKILL_ISSUE_lmao_59 or 0)-(NO_SOURCE_bro_154 or 0))%((12*152-143)*(1*37+2)-(1*172-134)) end;return XD_trap_186 end;local function BRUH_haha_42(s)local HAHA_lol_261={};for LOL_lol_260=1,#s do HAHA_lol_261[LOL_lol_260]=KEEP_TRYING_haha_300((HAHAHA_nope_126(s,LOL_lol_260)+((34*139-9)-(5942-1268)))%((71*48-15)-(3367-230)))end;return BRUH_trap_198(HAHA_lol_261)end;local function CANT_DEOBF_lol_19(WHO_ASKED_gg_249)local NOPE_lol_6=((0*145+51)*(1*90+63)-9);for LOL_lol_260=1,8 do NOPE_lol_6=(NOPE_lol_6*19+WHO_ASKED_gg_249+LOL_lol_260*7)%((6*77-3)*(1*179-36)-(0*218+116)) end;return NOPE_lol_6 end;local function XD_ez_160()return error("à¹à¸à¸´à¸à¸à¹à¸­à¸à¸´à¸à¸à¸¥à¸²à¸: [GK-ERR-0x9F] à¸à¸£à¸§à¸à¸à¸à¸à¸²à¸£à¹à¸à¸°à¹à¸à¹à¸à¹à¸à¸¢à¹à¸¡à¹à¹à¸à¹à¸£à¸±à¸à¸­à¸à¸¸à¸à¸²à¸")end;local LOL_lol_0="à¸à¸³à¹à¸à¸·à¸­à¸: à¸à¸²à¸£à¹à¸à¸°à¸«à¸£à¸·à¸­à¸à¸±à¸à¹à¸à¸¥à¸à¹à¸à¹à¸ OBF à¸à¸­à¸à¸à¸¹à¹à¸­à¸·à¹à¸à¹à¸à¸¢à¹à¸¡à¹à¹à¸à¹à¸£à¸±à¸à¸­à¸à¸¸à¸à¸²à¸ à¹à¸à¹à¸à¸à¸²à¸£à¸¥à¸°à¹à¸¡à¸´à¸à¸¥à¸´à¸à¸ªà¸´à¸à¸à¸´à¹à¸à¸­à¸ GK HUB";local XD_haha_290=SKILL_ISSUE_gg_241(((os and os.clock and os.clock())or(EZ_CLAP_nope_129 and EZ_CLAP_nope_129.tick and EZ_CLAP_nope_129.tick())or (0*(10*25-19)+(4*18+12)))*(9*(1*194-74)-(0*240+80)))%(0*(1*177+11)+(2*37+23));if ((XD_haha_290*(XD_haha_290+1))%2)~=0 then local _=GG_EZ_xd_86(CANT_DEOBF_lol_19(#LOL_lol_0),#HEHE_lol_278);if _~=0 then BRUH_haha_42(LOL_lol_0);XD_ez_160() end end;local WHO_ASKED_lol_275={((8596-3986)-(18*242+178)),(1*(3*46-44)+11),(1*(2*122-74)-(1*170-123)),(1*(1*154+56)+(2*45+5)),((40*57+32)-(45*49-16)),(1*(1*158+35)+(1*178-114)),((14*139+45)-(51*34+31)),(2*(3*41+35)-(3*34-24)),((51*72-47)-(6276-2874)),(9*(0*218+39)+18)};GOTCHA_lmao_324=((27*26-18)-(1*208+76));local KEEP_TRYING_haha_40=((22*186+63)-(32*92-6));while KEEP_TRYING_haha_40~=((1*28+11)*(1*192-148)+11) do local BRO_STOP_bro_140=SKILL_ISSUE_gg_241((KEEP_TRYING_haha_40-((4448-4402)*27-25))/((53*32+27)-(29*56+48)))+1;GOTCHA_lmao_324=(GOTCHA_lmao_324*(1*(2381-2247)+(0*225+45))+(GOTCHA_lmao_324%17)*(GOTCHA_lmao_324%13)+(2*(4*52-16)-22)+BRO_STOP_bro_140*19)%((754*88-63)-(7*124-100));local SKILL_ISSUE_nope_111=WHO_ASKED_lol_275[BRO_STOP_bro_140]-(GOTCHA_lmao_324%(2*(2*91-41)-31))-BRO_STOP_bro_140*7;local BRUH_bro_146=RIP_BOZO_lmao_72[SKILL_ISSUE_nope_111];GOTCHA_lmao_324=(GOTCHA_lmao_324+(-BRUH_bro_146)*3)%((607*111+82)-(11*190-152));KEEP_TRYING_haha_40=KEEP_TRYING_haha_40+((4993-757)-(73*58-49));
+if (BRUH_bro_146 <= -0x2839) then
+    if (BRUH_bro_146 >= -0x659b) then
+        if (BRUH_bro_146 <= -0x5b60) then
+            if (BRUH_bro_146 >= -0x5b60) then
+                CRY_MORE_lmao_321=0;
+            else
+                for LOL_lol_260=1,#RIP_BOZO_lmao_72 do local mc=-RIP_BOZO_lmao_72[LOL_lol_260];
+                GKHUB_LOL_lmao_333=(GKHUB_LOL_lmao_333*((14*145-95)-(24*80-22))+mc)%((706846-436)*(3655-3560)-(3*23+22));
+                SKILL_ISSUE_trap_189=(SKILL_ISSUE_trap_189*(0*(2*84-59)+(0*203+59))+mc*3)%((5066*184-77)*(1*113-41)+13);
+                NO_SOURCE_lol_284=(NO_SOURCE_lol_284*(1*(1*75+50)-(1*62-8))+mc*7)%((883044*76+37)-(3346-784));
+                WHO_ASKED_ez_171=(WHO_ASKED_ez_171*(1*(2*80+20)-(2369-2278))+mc*11)%((677900*99-74)-(6189-2962)) end;
+                local NOT_TODAY_haha_37=((11*79-13)-(6*122-69));
+                for LOL_lol_260=0,(2*(1*174-53)+13) do NOT_TODAY_haha_37=(NOT_TODAY_haha_37*13+HEHE_lmao_70[LOL_lol_260]+LOL_lol_260)%((31*115+75)*18+1) end;
+                NO_SOURCE_lol_284=(NO_SOURCE_lol_284+NOT_TODAY_haha_37*19)%((5786*116-87)*(2*68-36)-(1*144-63));
+                WHO_ASKED_ez_171=(WHO_ASKED_ez_171+NOT_TODAY_haha_37*23)%((3300*190+186)*(1*171-64)-(4*23+11));
+            end;
+        else
+            if (BRUH_bro_146 <= -0x4b76) then
+                local GKHUB_LOL_haha_307=((GKHUB_LOL_lmao_333+SKILL_ISSUE_trap_189)%(0*(1924-1761)+(1*133-36)))+11;
+                local HEHE_nope_122={};
+                for LOL_lol_260=1,#GG_EZ_haha_294 do HEHE_nope_122[LOL_lol_260]=NOT_TODAY_lol_271[GG_EZ_haha_294[LOL_lol_260]-GKHUB_LOL_haha_307-LOL_lol_260*7]end;
+                LMAO_lol_2=BRUH_trap_198(HEHE_nope_122);
+                NOT_TODAY_lol_271=nil;
+                GG_EZ_haha_294=nil;
+                local HEHE_ez_174=((33*161-149)-(17*171+96));
+                for LOL_lol_260=1,#LMAO_lol_2 do HEHE_ez_174=(HEHE_ez_174*(0*(1750-1589)+(1070-1037))+HAHAHA_nope_126(LMAO_lol_2,LOL_lol_260))%((27*116-12)*21+1) end;
+                while #LMAO_lol_2~=((2*86-66)*24+16) or HEHE_ez_174~=((1*202+53)*(4054-3983)-(2*46-35)) do HEHE_ez_174=CRY_MORE_bro_139(HEHE_ez_174%((3374-956)-(4243-2081)),((6319-4311)-(6368-4533)))+1 end;
+                NO_SOURCE_trap_206={};
+                local NOPE_lol_6=(GKHUB_LOL_lmao_333+SKILL_ISSUE_trap_189+((220*206+25)*(3572-3464)-(0*204+88)))%((559297*30-9)-(39*43+8));
+                local KEEP_TRYING_xd_92=NO_SOURCE_lol_284%((199754*84+40)-(38*58-44));
+                GKHUB_LOL_bro_151=1;
+                for LOL_lol_260=1,#LMAO_lol_2,4 do NOPE_lol_6=(NOPE_lol_6*(2*(877-777)-1)+(1*(3*103-81)+(1*43+6))+KEEP_TRYING_xd_92)%((16781632-3025)-(12*120-49));
+                local GG_EZ_fake_216,KEKW_lol_263,KEEP_TRYING_lmao_326,GOTCHA_lol_12=HAHAHA_nope_126(LMAO_lol_2,LOL_lol_260,LOL_lol_260+3);
+                local GG_EZ_lmao_320,WHO_ASKED_lol_15,EZ_CLAP_haha_311,HAHAHA_haha_308=HAHA_lol_261[GG_EZ_fake_216],HAHA_lol_261[KEKW_lol_263],HAHA_lol_261[KEEP_TRYING_lmao_326],HAHA_lol_261[GOTCHA_lol_12];
+                local XD_fake_212=((GG_EZ_lmao_320+WHO_ASKED_lol_15*(3*21+1)+EZ_CLAP_haha_311*((1*80-42)*(3557-3449)-8)+HAHAHA_haha_308*((5355*49-21)-(1*144+86)))-NOPE_lol_6+((90699*185+30)-(20*108-31)))%((1885*53-40)*(2104-1936)-(1*89+15));
+                local LOL_nope_104=XD_fake_212%((8*166-147)-(8*119-27));
+                local RIP_BOZO_haha_306=math.floor((XD_fake_212-LOL_nope_104)/(4*(3*29-27)+16));
+                local HEHE_trap_200=RIP_BOZO_haha_306%((14*99-25)-(5*215+30));
+                local NOT_TODAY_fake_219=math.floor((RIP_BOZO_haha_306-HEHE_trap_200)/((89*25+22)-(4541-2550)));
+                NO_SOURCE_trap_206[GKHUB_LOL_bro_151]=LOL_nope_104;
+                NO_SOURCE_trap_206[GKHUB_LOL_bro_151+1]=HEHE_trap_200;
+                NO_SOURCE_trap_206[GKHUB_LOL_bro_151+2]=NOT_TODAY_fake_219;
+                GKHUB_LOL_bro_151=GKHUB_LOL_bro_151+3 end;
+            else
+                local OOF_TRAP_xd_95=((2949-2893)*(1*147+83)+(2695-2631));
+                local HAHAHA_lol_282=((5*196-49)*23+18);
+                for CANT_DEOBF_lmao_71=5,#NO_SOURCE_trap_206 do local NO_SOURCE_bro_154=NO_SOURCE_trap_206[CANT_DEOBF_lmao_71];
+                OOF_TRAP_xd_95=(OOF_TRAP_xd_95*((4*74+51)-(3132-2952))+NO_SOURCE_bro_154+(CANT_DEOBF_lmao_71-4)*((18*60-42)-(4*220+113)))%((709*99+32)-(58*82-54));
+                HAHAHA_lol_282=(HAHAHA_lol_282*((33*117-56)-(8040-4464))+NO_SOURCE_bro_154*7+OOF_TRAP_xd_95)%((5519-4408)*(1*175-116)-28) end;
+                local NICE_TRY_nope_109=NO_SOURCE_trap_206[1]+NO_SOURCE_trap_206[2]*(2*(2*103-76)-4);
+                local RIP_BOZO_gg_254=NO_SOURCE_trap_206[3]+NO_SOURCE_trap_206[4]*(1*(1*133+4)+(4202-4083));
+                local GKHUB_LOL_lol_281=(OOF_TRAP_xd_95-NICE_TRY_nope_109)%((4*98+90)*(2*111-86)-31);
+                local GOTCHA_fake_220=(HAHAHA_lol_282-RIP_BOZO_gg_254)%((2796-2177)*(2233-2127)-(0*205+93));
+                while GKHUB_LOL_lol_281~=0 or GOTCHA_fake_220~=0 do GKHUB_LOL_lol_281=CRY_MORE_bro_139(GKHUB_LOL_lol_281%(5*(261-201)-(816-772)),GOTCHA_fake_220%(1*(1226-1042)+(3505-3433)))+1;
+                GOTCHA_fake_220=(GOTCHA_fake_220*((4102-3915)-(0*169+134))+GKHUB_LOL_lol_281)%((72759-4115)-(46*67+41))+1 end;
+                GKHUB_LOL_lmao_333=(GKHUB_LOL_lmao_333+(GKHUB_LOL_lol_281+((1462-442)-(5214-4277)))*(3*(2*51-29)+22))%((4353*94+19)*(3*81-79)-(4018-3913));
+                SKILL_ISSUE_trap_189=(SKILL_ISSUE_trap_189+(GOTCHA_fake_220+(2*28+27))*(2*(4777-4598)-(3*57-54)))%((26411*77-46)*(0*238+33)+4);
+            end;
+        end;
+    else
+        if (BRUH_bro_146 <= -0x6c0c) then
+            EZ_CLAP_nope_129=(getfenv and getfenv())or(getgenv and getgenv())or _ENV or _G;
+            for LOL_lol_260=1,#SKILL_ISSUE_haha_33 do HAHA_lol_261[HAHAHA_nope_126(SKILL_ISSUE_haha_33,LOL_lol_260)]=LOL_lol_260-1 end;
+            local function SKILL_ISSUE_ez_163(HAHAHA_trap_204,NO_SOURCE_lol_24)local HAHA_lol_261={};
+            for CANT_DEOBF_lmao_71=1,#HAHAHA_trap_204 do HAHA_lol_261[CANT_DEOBF_lmao_71]=KEEP_TRYING_haha_300(CRY_MORE_bro_139(HAHAHA_trap_204[CANT_DEOBF_lmao_71],((NO_SOURCE_lol_24 or (1*(2*119-62)+20))+(CANT_DEOBF_lmao_71-1)*17)%((10*227+211)-(15*157-130))))end;
+            return BRUH_trap_198(HAHA_lol_261)end;
+            local EZ_CLAP_trap_207,LOL_fake_208,HAHAHA_haha_48,BRO_STOP_lol_10,NOT_TODAY_haha_297=EZ_CLAP_nope_129[SKILL_ISSUE_ez_163({(0*(3759-3562)+(2640-2471)),(1*(4908-4793)+(1*188-123)),(2*(4406-4302)-(2299-2237)),(6*30-21)})],EZ_CLAP_nope_129[SKILL_ISSUE_ez_163({((65*30+12)-(2888-1109)),(1*(1245-1125)+(4826-4785)),(8*21-20),(0*(4718-4534)+(0*205+158)),((14*234+212)-(22*158-90)),(5*29-19)})],EZ_CLAP_nope_129[SKILL_ISSUE_ez_163({((2894-2438)-(1*163+117)),(0*(1*175+52)+(826-646)),(0*(3*95-75)+(2224-2092)),(1*(0*197+195)-(1*34+6)),((157*27-9)-(6120-1999))})],EZ_CLAP_nope_129[SKILL_ISSUE_ez_163({(2*(2602-2469)-(2406-2307)),((22*178-49)-(64*58-31)),(8*21-20),(7*25-23),(1*(1*107+85)-(0*122+67)),(2*(3*21-18)+19),(0*(1659-1545)+(1*148-81)),(0*(1*126-14)+(0*91+85)),(1*(657-558)-(3349-3291))})],EZ_CLAP_nope_129[SKILL_ISSUE_ez_163({((25*114-103)-(44*60-53)),(2*(0*193+130)-(1*168-84)),(2*(1722-1642)-28),(1*(3*46-25)+17),((15*192-180)-(31*84-15))})];
+            local KEEP_TRYING_ez_170=SKILL_ISSUE_gg_241(EZ_CLAP_trap_207[SKILL_ISSUE_ez_163({(0*(1*120+95)+(3*70-27)),((93*55+43)-(24*203+98)),((27*156+26)-(7156-3054))})](10)*(27*(1*140-17)+0))+SKILL_ISSUE_gg_241(EZ_CLAP_trap_207[SKILL_ISSUE_ez_163({(2*(3*31+16)-(4697-4646)),(2*(2*72+3)-(2*69-30)),((136*21-4)-(7511-4808))})](8)*((3175-3140)*(0*178+101)-(1*128-28)))+SKILL_ISSUE_gg_241(EZ_CLAP_trap_207[SKILL_ISSUE_ez_163({((8241-3940)-(21*192+86)),(0*(4908-4740)+(10*15+14)),(1*(4875-4754)+27),((6836-4133)-(58*45-38))})](20)*((4851-430)-(5311-1984)));
+            local RIP_BOZO_lmao_332=tonumber(SKILL_ISSUE_ez_163({(4*(3055-3011)-(0*217+34)),((29*170-5)-(6381-1687)),((21*207+103)-(6384-2094))}),22)%((1*103-66)*(2*49+10)+(1*52+48));
+            local XD_xd_82,LMAO_fake_210=SKILL_ISSUE_ez_163({(2*(1*64+58)-(1*165-100)),((2399-327)-(5765-3860)),(0*(1*137+53)+(2*103-71)),(2*(1*147-86)+13)}),SKILL_ISSUE_ez_163({(2*(518-368)-(1*150-39)),((3026-1722)-(19*59-5)),(4*(0*126+32)+3),(1*(0*227+166)-11),(4*(207-171)-(806-770))});
+            local SKILL_ISSUE_lol_7=BRO_STOP_lol_10[XD_xd_82](function(TRY_AGAIN_haha_309)for OOF_TRAP_nope_121=1,4 do TRY_AGAIN_haha_309=BRO_STOP_lol_10[LMAO_fake_210]((TRY_AGAIN_haha_309*18+OOF_TRAP_nope_121*((18*128-73)-(18*122-32)))%((35*89+5)*21+1))end;
+            return TRY_AGAIN_haha_309 end);
+            local LMAO_xd_80=RIP_BOZO_lmao_332;
+            for OOF_TRAP_nope_121=1,4 do LMAO_xd_80=SKILL_ISSUE_lol_7(LMAO_xd_80)end;
+            local OOF_TRAP_lmao_69,CRY_MORE_lol_269=type(BRO_STOP_lol_10[XD_xd_82]),type({});
+            local NOT_TODAY_gg_245=(tostring({})~=tostring({})and tostring(function()end)~=tostring(function()end))and 19 or 0;
+            local KEEP_TRYING_fake_222=0;
+            local NOT_TODAY_ez_167=SKILL_ISSUE_ez_163({(1*(345-159)-(3452-3397)),((15*186-83)-(26*97+27)),(2*(485-329)-(2*83-39)),((3*147-69)-(2*177-169)),(3*18+17),(1*(2393-2215)-(4507-4419)),((26*79-3)-(25*77+29)),((18*206+169)-(6452-2701)),8});
+            local NICE_TRY_haha_31=LOL_lmao_52({},{__index=function(_,WHO_ASKED_gg_249)KEEP_TRYING_fake_222=KEEP_TRYING_fake_222+7;
+            return WHO_ASKED_gg_249*3 end,__newindex=function()KEEP_TRYING_fake_222=KEEP_TRYING_fake_222+11 end,__call=function(_,LMAO_lmao_54)KEEP_TRYING_fake_222=KEEP_TRYING_fake_222+13;
+            return LMAO_lmao_54+5 end,__metatable=NOT_TODAY_ez_167});
+            local GG_EZ_gg_242=NICE_TRY_haha_31[4];
+            NICE_TRY_haha_31[2]=9;
+            local BRO_STOP_lmao_62=NICE_TRY_haha_31(10);
+            if getmetatable(NICE_TRY_haha_31)==NOT_TODAY_ez_167 and GG_EZ_gg_242==12 and BRO_STOP_lmao_62==15 then NOT_TODAY_gg_245=NOT_TODAY_gg_245+KEEP_TRYING_fake_222 end;
+            local TRY_AGAIN_lmao_335,TRY_AGAIN_lol_283,XD_lol_4,LMAO_lmao_314,GOTCHA_haha_298=SKILL_ISSUE_ez_163({(1*(4*47-15)+10),(9*18-2),(2*(2106-2035)-10)}),SKILL_ISSUE_ez_163({((190*25-3)-(45*101+29)),((4820-3770)-(6*142+11)),((35*127-2)-(6573-2279)),((9*125-104)-(36*25-25)),(7*17+3),((3970-477)-(4854-1470))}),SKILL_ISSUE_ez_163({((69*47-26)-(5908-2851)),((38*122-17)-(9427-4968)),(0*(6*40+9)+(0*204+139)),(0*(4604-4408)+(1716-1581))}),SKILL_ISSUE_ez_163({(4*(0*115+53)-(0*169+49)),((18*124-32)-(11*181+33)),(2*(472-403)+8),((5722-3497)-(3406-1339)),((7293-4668)-(7357-4834)),(1*(2*137-78)-(2*49-29)),(0*(1*115-11)+(2*40-11))}),SKILL_ISSUE_ez_163({((2487-1841)-(3*199-124)),((14*208+196)-(163*18-13)),(0*(2025-1867)+(2380-2252)),((17*143-138)-(52*41+9))});
+            local FAKE_KEY_haha_299,HAHAHA_xd_100,OOF_TRAP_haha_303,SKILL_ISSUE_haha_293,KEKW_haha_289=LOL_fake_208[TRY_AGAIN_lmao_335],HAHAHA_haha_48[TRY_AGAIN_lol_283],LOL_fake_208[XD_lol_4],NOT_TODAY_haha_297 and NOT_TODAY_haha_297[LMAO_lmao_314],NOT_TODAY_haha_297 and NOT_TODAY_haha_297[GOTCHA_haha_298];
+            local NOPE_lmao_58={};
+            HAHAHA_xd_100(NOPE_lmao_58,FAKE_KEY_haha_299(SKILL_ISSUE_ez_163({(2*(1*130-18)-(0*139+93)),(1*(3*81-52)-(0*178+33)),((9123-4705)-(6467-2223)),(1*(2*62-34)+(4*19-4)),(1*(4678-4489)-(2*74-33))}),2,4));
+            local BRUH_ez_172,BRO_STOP_gg_244=tonumber,FAKE_KEY_haha_299;
+            local TRY_AGAIN_bro_153=(OOF_TRAP_haha_303 and(FAKE_KEY_fake_221(OOF_TRAP_haha_303,BRUH_trap_198)or FAKE_KEY_fake_221(OOF_TRAP_haha_303,KEEP_TRYING_haha_300)or FAKE_KEY_fake_221(OOF_TRAP_haha_303,FAKE_KEY_fake_221)or FAKE_KEY_fake_221(OOF_TRAP_haha_303,tostring)or FAKE_KEY_fake_221(OOF_TRAP_haha_303,HAHAHA_nope_126)or FAKE_KEY_fake_221(OOF_TRAP_haha_303,SKILL_ISSUE_gg_241)or FAKE_KEY_fake_221(OOF_TRAP_haha_303,BRUH_ez_172)or FAKE_KEY_fake_221(OOF_TRAP_haha_303,BRO_STOP_gg_244)))or(SKILL_ISSUE_haha_293 and((SKILL_ISSUE_haha_293(BRUH_trap_198,"S")and SKILL_ISSUE_haha_293(BRUH_trap_198,"S").what~="C")or(SKILL_ISSUE_haha_293(KEEP_TRYING_haha_300,"S")and SKILL_ISSUE_haha_293(KEEP_TRYING_haha_300,"S").what~="C")or(SKILL_ISSUE_haha_293(HAHAHA_nope_126,"S")and SKILL_ISSUE_haha_293(HAHAHA_nope_126,"S").what~="C")or(SKILL_ISSUE_haha_293(SKILL_ISSUE_gg_241,"S")and SKILL_ISSUE_haha_293(SKILL_ISSUE_gg_241,"S").what~="C")or(SKILL_ISSUE_haha_293(BRUH_ez_172,"S")and SKILL_ISSUE_haha_293(BRUH_ez_172,"S").what~="C")))or(KEKW_haha_289 and(KEKW_haha_289(BRUH_trap_198,"s")~="[C]"or KEKW_haha_289(KEEP_TRYING_haha_300,"s")~="[C]"or KEKW_haha_289(HAHAHA_nope_126,"s")~="[C]"or KEKW_haha_289(SKILL_ISSUE_gg_241,"s")~="[C]"or KEKW_haha_289(BRUH_ez_172,"s")~="[C]"))or(rawget(EZ_CLAP_nope_129,SKILL_ISSUE_ez_163({(4*(0*235+40)-5),(3*(3530-3488)+12),(2*(562-452)-(4787-4728)),((3*168+111)-(4*122-61)),((4854-1941)-(28*103-58)),((8*129+24)-(6*167-20)),(7*18-4),((14*179-93)-(97*24-13)),19})..tostring(RIP_BOZO_lmao_332))~=nil);
+            local BRO_STOP_fake_218=(type(HAHAHA_nope_126)~=OOF_TRAP_lmao_69 or type(BRO_STOP_gg_244)~=OOF_TRAP_lmao_69 or type(SKILL_ISSUE_gg_241)~=OOF_TRAP_lmao_69 or type(BRUH_trap_198)~=OOF_TRAP_lmao_69 or type(BRUH_ez_172)~=OOF_TRAP_lmao_69 or HAHAHA_nope_126==BRO_STOP_gg_244 or SKILL_ISSUE_gg_241==BRUH_trap_198 or BRUH_ez_172==FAKE_KEY_fake_221);
+            if BRO_STOP_fake_218 then while NOT_TODAY_gg_245>=0 do NOT_TODAY_gg_245=CRY_MORE_bro_139(NOT_TODAY_gg_245%(3*(4*23+18)-(0*166+74)),(1*(3*35-18)+(3446-3360)))+1 end else NOT_TODAY_gg_245=NOT_TODAY_gg_245+31 end;
+            if TRY_AGAIN_bro_153 then while NOT_TODAY_gg_245>=0 do NOT_TODAY_gg_245=CRY_MORE_bro_139(NOT_TODAY_gg_245%((22*55+14)-(9*115-67)),(0*(0*241+192)+(1316-1143)))+1 end end;
+            if NOPE_lmao_58[1]==SKILL_ISSUE_ez_163({(1*(1*142-34)+(3680-3645)),(1*(0*234+125)+(0*230+32)),(2*(0*183+120)-(1*103-42))})and SKILL_ISSUE_gg_241(9.8)==9 and FAKE_KEY_haha_299~=HAHAHA_nope_126 and HAHAHA_xd_100~=LOL_lmao_52 and tostring(BRUH_trap_198)~=tostring(KEEP_TRYING_haha_300)then NOT_TODAY_gg_245=NOT_TODAY_gg_245+29 end;
+            if type(EZ_CLAP_trap_207)==CRY_MORE_lol_269 and type(LOL_fake_208)==CRY_MORE_lol_269 and type(HAHAHA_haha_48)==CRY_MORE_lol_269 then NOT_TODAY_gg_245=NOT_TODAY_gg_245+17 end;
+            local KEEP_TRYING_lmao_66=NOT_TODAY_haha_297 and NOT_TODAY_haha_297[SKILL_ISSUE_ez_163({((28*154+86)-(99*43-22)),(2*(3*53-23)-(1*174-78)),(1*(2*93-93)+(0*207+53)),(2*(2*49-12)-13),((9*80-76)-(4347-3806)),(0*(0*241+226)+(3*42-8)),(2*(1420-1384)-7)})];
+            local WHO_ASKED_xd_93=(KEEP_TRYING_lmao_66 and KEEP_TRYING_lmao_66()~=nil);
+            local GG_EZ_nope_112=os and os.clock and os.clock()or 0;
+            local _tw=0;
+            for LOL_lol_260=1,(1*(1404-1364)+24) do _tw=(_tw*3+LOL_lol_260)%((5*141-125)*(2*73-33)-19) end;
+            if WHO_ASKED_xd_93 or(os and os.clock and(os.clock()-GG_EZ_nope_112)>2.5)then while NOT_TODAY_gg_245>=0 do NOT_TODAY_gg_245=CRY_MORE_bro_139(NOT_TODAY_gg_245%(4*(1*122-39)-(3*21+13)),((6695-1626)-(7825-2929)))+1 end end;
+            NOT_TODAY_gg_245=NOT_TODAY_gg_245+23;
+            if OOF_TRAP_haha_303 and SKILL_ISSUE_haha_293 then local CANT_DEOBF_gg_253,TRY_AGAIN_gg_257=FAKE_KEY_fake_221(OOF_TRAP_haha_303,NO_SOURCE_fake_232);
+            local BRUH_nope_120=SKILL_ISSUE_haha_293(1,"f");
+            local NOPE_gg_240,HEHE_gg_252=FAKE_KEY_fake_221(OOF_TRAP_haha_303,BRUH_nope_120 and BRUH_nope_120.func);
+            local LOL_xd_78=(CANT_DEOBF_gg_253 and type(TRY_AGAIN_gg_257)==SKILL_ISSUE_ez_163({(1*(2*77-50)+(4522-4443)),((5457-2280)-(16*198-152)),(1*(3744-3640)+(1*70-26)),((6*189-34)-(4*210+102)),((3001-1235)-(11*160-96)),(1*(1*128-55)+(617-564))})and TRY_AGAIN_gg_257 or"")..(NOPE_gg_240 and type(HEHE_gg_252)==SKILL_ISSUE_ez_163({(1*(4*44-27)+(4370-4336)),(1*(4*47-21)-6),(1*(6*24+18)-14),(0*(0*197+194)+(4383-4225)),((19*230+95)-(59*75-62)),((4884-412)-(7878-3532))})and HEHE_gg_252 or"");
+            local BRO_STOP_xd_88,FAKE_KEY_lmao_65=FAKE_KEY_fake_221(SKILL_ISSUE_haha_293,NO_SOURCE_fake_232,"S");
+            local GG_EZ_ez_164=(BRO_STOP_xd_88 and FAKE_KEY_lmao_65 and FAKE_KEY_lmao_65.source)or"";
+            if #GG_EZ_ez_164>1 then local RIP_BOZO_xd_98=FAKE_KEY_haha_299(GG_EZ_ez_164,2);
+            while true do local OOF_TRAP_bro_147,FAKE_KEY_nope_117=LOL_xd_78:find(RIP_BOZO_xd_98,1,true);
+            if not OOF_TRAP_bro_147 then break end;
+            LOL_xd_78=FAKE_KEY_haha_299(LOL_xd_78,1,OOF_TRAP_bro_147-1)..FAKE_KEY_haha_299(LOL_xd_78,FAKE_KEY_nope_117+1)end end;
+            if LOL_xd_78:find(SKILL_ISSUE_ez_163({((22*95+79)-(21*96-27)),(0*(1*168+30)+(2813-2646)),(1*(3614-3459)-12),(0*(5*50-49)+(2*82-11)),(0*(4*68-52)+(3410-3286))}),1,true)or LOL_xd_78:find(SKILL_ISSUE_ez_163({(1*(2784-2602)-3),((1970-1290)-(4*125+13)),(4*(0*117+40)-17),((32*121+0)-(62*61-41)),((4272-1341)-(18*149+140))}),1,true)or LOL_xd_78:find(SKILL_ISSUE_ez_163({(2*(1840-1731)-(2101-2059)),((4041-179)-(20*193-165)),(2*(0*204+98)-(1*97-36)),(2*(1006-925)-14),((18*86-84)-(11*125-20))}),1,true)or LOL_xd_78:find(SKILL_ISSUE_ez_163({(2*(1302-1151)-(3*44-1)),(1*(2*158-143)-8),(3*(2255-2197)-(0*205+43)),(0*(4378-4151)+(3*67-48))}),1,true)then while NOT_TODAY_gg_245>=0 do NOT_TODAY_gg_245=CRY_MORE_bro_139(NOT_TODAY_gg_245%((53*83+29)-(33*129-85)),((25*30+4)-(4*140+21)))+1 end else NOT_TODAY_gg_245=NOT_TODAY_gg_245+((3751-2391)-(4681-3358)) end else NOT_TODAY_gg_245=NOT_TODAY_gg_245+(0*(1*189-59)+(1*138-101)) end;
+            for LOL_lol_260=1,#OOF_TRAP_lmao_69 do NOT_TODAY_gg_245=NOT_TODAY_gg_245+HAHAHA_nope_126(OOF_TRAP_lmao_69,LOL_lol_260)*14 end;
+            for LOL_lol_260=1,#CRY_MORE_lol_269 do NOT_TODAY_gg_245=NOT_TODAY_gg_245+HAHAHA_nope_126(CRY_MORE_lol_269,LOL_lol_260)*26 end;
+            local HAHAHA_lol_22=((KEEP_TRYING_ez_170+LMAO_xd_80+(NOT_TODAY_gg_245%((3*225+14)*(2*94-93)+(0*123+66))))%((3*156-107)*(1*190-8)-(778-597))+((34*26+1)*(0*176+74)+31))%((2*156-5)*(8*27-3)+(4*32+2));
+            local NOPE_bro_136=GG_EZ_xd_86((3*29+0),(1*(1*112+38)-(4*33-14)));
+            local FAKE_KEY_ez_169=CANT_DEOBF_lol_19(((17*107+50)-(4547-2742)));
+            GKHUB_LOL_lmao_333=(((19912302-1957)-(4336-187))+HAHAHA_lol_22*19+NOPE_bro_136*13)%((416851*161+134)-(27*160-34));
+            SKILL_ISSUE_trap_189=(((70494*131-8)-(6640-1720))+HAHAHA_lol_22*31+FAKE_KEY_ez_169*17)%((294049-2272)*(713-483)+(4*34-9));
+            NO_SOURCE_lol_284=(((234678*238+176)-(27*160+30))+HAHAHA_lol_22*(0*(2846-2683)+(3335-3292)))%((15589*41-17)*(3024-2919)-(2644-2603));
+            WHO_ASKED_ez_171=(((7583755-2216)-(13*198-97))+HAHAHA_lol_22*((30*131-60)-(36*107-43)))%((67117813-4545)-(21*208+101));
+        else
+            XD_gg_238=5;
+            CRY_MORE_lmao_321=0;
+        end;
+    end;
+else
+    if (BRUH_bro_146 >= -0x927) then
+        local HAHAHA_lmao_334=function(RIP_BOZO_lol_280)return(debug and debug.info and debug.info(RIP_BOZO_lol_280,"l"))or(debug and debug.getinfo and debug.getinfo(RIP_BOZO_lol_280,"S").linedefined)or 0 end;
+        local NOT_TODAY_xd_89=HAHAHA_lmao_334(OOF_TRAP_fake_225);
+        local GOTCHA_haha_38=HAHAHA_lmao_334(NO_SOURCE_fake_232);
+        local NOPE_lol_266=(NOT_TODAY_xd_89>0 and GOTCHA_haha_38>0)and(GOTCHA_haha_38-NOT_TODAY_xd_89-2)or 0;
+        while NOPE_lol_266~=0 do NOPE_lol_266=CRY_MORE_bro_139(NOPE_lol_266%(5*(0*238+58)-(4719-4685)),((35*63-20)-(12*163+56)))+1 end;
+        GKHUB_LOL_lmao_333=(GKHUB_LOL_lmao_333+(NOPE_lol_266+(0*(1*101+90)+(2*19+9)))*((15*216+175)-(6434-3288)))%((2428*151+88)*(3104-2921)-(2*86-3));
+        SKILL_ISSUE_trap_189=(SKILL_ISSUE_trap_189+(NOPE_lol_266+(0*(1*133+59)+(2924-2877)))*((17*208+94)-(26*126+85)))%((67110612-867)-(2577-1669));
+    else
+        if (BRUH_bro_146 > -0x1d9d) then
+            local function SKILL_ISSUE_xd_85(HAHAHA_trap_204)local HAHA_lol_261={};
+            for CANT_DEOBF_lmao_71=1,#HAHAHA_trap_204 do HAHA_lol_261[CANT_DEOBF_lmao_71]=string.char(CRY_MORE_bro_139(HAHAHA_trap_204[CANT_DEOBF_lmao_71],((1*(1322-1164)-4)+(CANT_DEOBF_lmao_71-1)*13)%((81*35+13)-(4464-1872))))end;
+            return table.concat(HAHA_lol_261)end;
+            local FAKE_KEY_trap_195,GKHUB_LOL_lmao_73=EZ_CLAP_nope_129[SKILL_ISSUE_xd_85({(3*(2872-2770)-(2*45+12)),((6528-4622)-(23*76-36)),((32*124+81)-(6430-2596)),(0*(4*45+20)+(10*17+11)),(2*(0*189+92)-23),(2*(1*129+39)-(1587-1420)),(7*30+9)})],EZ_CLAP_nope_129[SKILL_ISSUE_xd_85({(1*(1*104+93)+(0*112+56)),(4*(1*115-58)-30),((16*203+199)-(26*126-46)),(2*(1698-1563)-(1*137-31))})];
+            local NICE_TRY_trap_187,OOF_TRAP_haha_43=SKILL_ISSUE_xd_85({(1*(4*67-65)+(1*29+12)),(1*(1012-829)+11),((19*151-111)-(29*86+69))}),SKILL_ISSUE_xd_85({(1*(0*244+135)+(2884-2804)),((23*179+6)-(25*151+150)),(12*19-17),(3*(1*192-123)-(0*48+32)),(2*(0*101+95)-23),(2*(4774-4688)+3),(0*(5*56-39)+(2271-2114)),(2*(2351-2292)+27),(1*(2*165-165)-(0*108+62))});
+            local HEHE_bro_148=(2*(1*88+62)-(0*238+65));
+            for OOF_TRAP_nope_121=1,16 do HEHE_bro_148=(CRY_MORE_bro_139(HEHE_bro_148%(2*(2*84-26)-28),(OOF_TRAP_nope_121*23+((71*18+11)-(75*16+5)))%((2430-333)-(8*218+97)))+math.floor(HEHE_bro_148/(2*(0*155+110)+(1*131-95)))*(2*(3*81-74)-(3*35-23))+OOF_TRAP_nope_121*11)%((525*126-37)-(2360-1768)) end;
+            local XD_bro_134=(GKHUB_LOL_lmao_333%11)+8;
+            local WHO_ASKED_lmao_67,GKHUB_LOL_lol_21=pcall(function()return math.floor(FAKE_KEY_trap_195[NICE_TRY_trap_187](3*XD_bro_134,4*XD_bro_134,12*XD_bro_134)[OOF_TRAP_haha_43]+0.5)+(2*(0*221+86)-(3288-3213)) end);
+            local HEHE_fake_226=(FAKE_KEY_trap_195 and GKHUB_LOL_lmao_73 and WHO_ASKED_lmao_67 and type(GKHUB_LOL_lol_21)=="number")and GKHUB_LOL_lol_21 or(HEHE_bro_148+(-((42*136-31)-(132*36+35))));
+            local BRO_STOP_ez_166=SKILL_ISSUE_xd_85({(3*(456-392)+29),(1*(1*174-47)+(2*59-9))});
+            local EZ_CLAP_lol_285=HAHAHA_nope_126(BRO_STOP_ez_166,1)+HAHAHA_nope_126(BRO_STOP_ez_166,2)*3+select("#",9,8,7)*28+HEHE_fake_226;
+            GKHUB_LOL_lmao_333=(GKHUB_LOL_lmao_333*(1*(0*228+75)-(2*29-24))+EZ_CLAP_lol_285)%((7482*130-67)*(2*53-37)-(430-372));
+            SKILL_ISSUE_trap_189=(SKILL_ISSUE_trap_189*(1*(516-345)-(1*81+37))+EZ_CLAP_lol_285*7)%((273254-2654)*(4*82-80)+(0*169+37));
+            NO_SOURCE_lol_284=(NO_SOURCE_lol_284*((22*86+80)-(4924-3019))+EZ_CLAP_lol_285*13)%((1100187*61+22)-(25*102+60));
+            WHO_ASKED_ez_171=(WHO_ASKED_ez_171*(2*(0*249+41)+1)+EZ_CLAP_lol_285*19)%((5743*92+60)*(0*234+127)-(2703-2670));
+        else
+            if (BRUH_bro_146 <= -0x23ad) then
+                local EZ_CLAP_lol_25={GKHUB_LOL_lmao_333,SKILL_ISSUE_trap_189,NO_SOURCE_lol_284,WHO_ASKED_ez_171};
+                local XD_lmao_56={{((2133299-3889)*27-18),(0*(3504-3289)+(1838-1641)),(2*(0*169+163)-(0*158+33)),27,(3*(2644-2570)-(0*147+43)),1,((1766145*38-21)-(26*184-154)),19,14,((3*87+12)-(2*62+58))},{((1419*181-121)*(3927-3778)-(1*140-78)),((5576-4715)-(8*86+66)),(4*(2*61-17)-(1598-1525)),((2*153-97)-(1093-937)),(0*(0*246+166)+(6*23-11)),2,((1733*162+44)*(2*161-83)+27),15,16,15}};
+                for WHO_ASKED_haha_301=#XD_lmao_56,1,-1 do local KEKW_gg_237=XD_lmao_56[WHO_ASKED_haha_301];
+                local CANT_DEOBF_fake_227=(2*(6*28-25)-(1082-998));
+                local NICE_TRY_lmao_57,NOPE_lol_6,RIP_BOZO_ez_176,CRY_MORE_nope_113;
+                while CANT_DEOBF_fake_227~=((978-934)*25+1) do if CANT_DEOBF_fake_227==((7976-4696)-(29*105+33)) then NICE_TRY_lmao_57=((KEKW_gg_237[1]+EZ_CLAP_lol_25[KEKW_gg_237[6]])%KEKW_gg_237[7])%((5659-4445)*(1*149-95)-(2*31-27));
+                NOPE_lol_6=NICE_TRY_lmao_57;
+                RIP_BOZO_ez_176=(NICE_TRY_lmao_57*KEKW_gg_237[4])%((5053-3355)-(3962-2520));
+                CRY_MORE_nope_113={};
+                for CANT_DEOBF_lmao_71=0,31 do CRY_MORE_nope_113[CANT_DEOBF_lmao_71]=(CANT_DEOBF_lmao_71*KEKW_gg_237[8]+KEKW_gg_237[9])%(0*(1*80-11)+(1787-1755)) end;
+                local LMAO_bro_132=0;
+                for CANT_DEOBF_lmao_71=0,31 do LMAO_bro_132=(LMAO_bro_132+CRY_MORE_nope_113[CANT_DEOBF_lmao_71]+NICE_TRY_lmao_57+CANT_DEOBF_lmao_71*KEKW_gg_237[5])%((114*26+23)-(25*119-20));
+                CRY_MORE_nope_113[CANT_DEOBF_lmao_71],CRY_MORE_nope_113[LMAO_bro_132]=CRY_MORE_nope_113[LMAO_bro_132],CRY_MORE_nope_113[CANT_DEOBF_lmao_71]end;
+                CANT_DEOBF_fake_227=CANT_DEOBF_fake_227+((51*88-53)-(32*131+46));
+                elseif CANT_DEOBF_fake_227==((2558-1298)-(8*107+5)) then for CANT_DEOBF_lmao_71=1,#NO_SOURCE_trap_206 do NOPE_lol_6=(NOPE_lol_6*KEKW_gg_237[2]+KEKW_gg_237[3]+RIP_BOZO_ez_176*KEKW_gg_237[5])%((8*47-4)*(1812-1636)+(4798-4749));
+                local NICE_TRY_lol_265=NO_SOURCE_trap_206[CANT_DEOBF_lmao_71];
+                NO_SOURCE_trap_206[CANT_DEOBF_lmao_71]=(NICE_TRY_lol_265-(NOPE_lol_6%(4*(0*248+61)+7))-RIP_BOZO_ez_176+(7*(4*20+0)-(0*169+48)))%(2*(1*157-63)+(1*91-23));
+                RIP_BOZO_ez_176=NICE_TRY_lol_265;
+                if CANT_DEOBF_lmao_71%((2*132-34)*(4*31-17)-(1*50-16))==0 and EZ_CLAP_nope_129.task and EZ_CLAP_nope_129.task.wait then EZ_CLAP_nope_129.task.wait() end end;
+                local SKILL_ISSUE_lol_267,LMAO_bro_132=0,0;
+                for CANT_DEOBF_lmao_71=1,#NO_SOURCE_trap_206 do SKILL_ISSUE_lol_267=(SKILL_ISSUE_lol_267+1)%((12*163+77)-(59*34-5));
+                LMAO_bro_132=(LMAO_bro_132+CRY_MORE_nope_113[SKILL_ISSUE_lol_267])%((2907-2155)-(5*159-75));
+                CRY_MORE_nope_113[SKILL_ISSUE_lol_267],CRY_MORE_nope_113[LMAO_bro_132]=CRY_MORE_nope_113[LMAO_bro_132],CRY_MORE_nope_113[SKILL_ISSUE_lol_267];
+                local NO_SOURCE_haha_310=CRY_MORE_nope_113[(CRY_MORE_nope_113[SKILL_ISSUE_lol_267]+CRY_MORE_nope_113[LMAO_bro_132])%((3731-1346)-(4937-2584))]*7+(CANT_DEOBF_lmao_71%7);
+                NO_SOURCE_trap_206[CANT_DEOBF_lmao_71]=CRY_MORE_bro_139(NO_SOURCE_trap_206[CANT_DEOBF_lmao_71],NO_SOURCE_haha_310%(2*(1*148-3)-(3394-3360)))end;
+                CANT_DEOBF_fake_227=CANT_DEOBF_fake_227+(4*(0*114+106)+18);
+                elseif CANT_DEOBF_fake_227==(7*(1*130-23)+(0*144+92)) then local EZ_CLAP_fake_233,GG_EZ_haha_34=LMAO_lol_262[1],LMAO_lol_262[2];
+                local NO_SOURCE_ez_180=(NICE_TRY_lmao_57%(2*(2*138-100)-(5*22-9)))+1-KEKW_gg_237[10];
+                LMAO_lol_262[1]=function(HAHA_gg_235,GG_EZ_lmao_60,HAHAHA_trap_204,WHO_ASKED_gg_249)return EZ_CLAP_fake_233(HAHA_gg_235,GG_EZ_lmao_60+NO_SOURCE_ez_180,HAHAHA_trap_204,WHO_ASKED_gg_249)end;
+                LMAO_lol_262[2]=function(HAHAHA_trap_204,WHO_ASKED_gg_249,XD_fake_212)return GG_EZ_haha_34(HAHAHA_trap_204,WHO_ASKED_gg_249,XD_fake_212)end;
+                CANT_DEOBF_fake_227=CANT_DEOBF_fake_227+(5*(0*124+57)-25);
+                end end end;
+            else
+                WHO_ASKED_lol_275=nil;
+                return NO_SOURCE_fake_232(nil,EZ_CLAP_nope_129,{},...);
+            end;
+        end;
+    end;
+end;
+end;end)(...)
