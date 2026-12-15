@@ -10426,7 +10426,7 @@ do
     C.cfg = {
         walk_radius  = 8,     -- ออโต้ชุบ: ระยะ "เดินผ่าน" (studs)
         cooldown     = 3,     -- cooldown ต่อเป้าหมาย (วินาที)
-        under_offset = 4,     -- ฟาร์มเวล: ลงไปอยู่ใต้ผู้เล่นที่ล้มกี่ studs
+        under_offset = 5,     -- ฟาร์มเวล: ลงไปอยู่ใต้ผู้เล่นที่ล้มกี่ studs
         farm_revive  = true,  -- ฟาร์มเวล: เปิดระบบชุบระหว่างฟาร์ม
         farm_timeout = 20,    -- ฟาร์มเวล: ติดเป้าหมายเดิมนานสุดกี่วินาทีแล้วข้าม
     }
@@ -10653,10 +10653,12 @@ do
     local farmToken = 0
     local farmReviveThread = nil
     local farmReviveBusy = false
+    local farmRespawnBusy = false
     local farmReviveHolding = nil
     local farmNoclipSaved = {}
 
     local FARM_HEIGHT = 1200
+    local FARM_PART_SIZE = Vector3.new(60, 2, 60)
     local FARM_IMAGE_ID = "rbxassetid://72855254938167"
 
     local function FarmNotify(text)
@@ -10685,7 +10687,7 @@ do
 
         local part = Instance.new("Part")
         part.Name = "KRYVEX_FarmTimePart"
-        part.Size = Vector3.new(12, 1, 12)
+        part.Size = FARM_PART_SIZE
         part.CFrame = platformCFrame
         part.Anchored = true
         part.CanCollide = true
@@ -10697,12 +10699,14 @@ do
         part.Transparency = 0.05
         part.Parent = workspace
 
-        local image = Instance.new("Decal")
-        image.Name = "KRYVEX_FarmPlatformImage"
-        image.Texture = FARM_IMAGE_ID
-        image.Face = Enum.NormalId.Top
-        image.Transparency = 0
-        image.Parent = part
+        for _, face in ipairs({Enum.NormalId.Top, Enum.NormalId.Bottom}) do
+            local image = Instance.new("Decal")
+            image.Name = "KRYVEX_FarmPlatformImage"
+            image.Texture = FARM_IMAGE_ID
+            image.Face = face
+            image.Transparency = 0
+            image.Parent = part
+        end
 
         farmPlatform = part
     end
@@ -10728,6 +10732,36 @@ do
     -- เจอคนเลือด 0 -> วาร์ปไปอยู่ใต้ตัวเขา -> ชุบจนเขาไม่ล้มแล้ว
     -- -> ตรวจหาคนต่อไป ถ้าไม่มีแล้วกลับไปที่ Part ฟาร์ม
     ------------------------------------------------------
+    -- ถ้าเลือดตัวเองเหลือ 0 ให้เรียกคำสั่งรีสปอนทันที
+    local function RequestFarmRespawn()
+        if farmRespawnBusy then
+            return
+        end
+
+        farmRespawnBusy = true
+        local request = getgenv().KRYVEX_RequestRespawn
+        local success = false
+
+        if type(request) == "function" then
+            local ok, result = pcall(request)
+            success = ok and result ~= false
+        else
+            -- fallback กรณีบล็อก Auto Respawn ยังประกาศ bridge ไม่ทัน
+            local ok = pcall(function()
+                game:GetService("ReplicatedStorage")
+                    :WaitForChild("Remotes")
+                    :WaitForChild("Session")
+                    :WaitForChild("SetPlayerMode")
+                    :FireServer(true)
+            end)
+            success = ok
+        end
+
+        if not success then
+            farmRespawnBusy = false
+        end
+    end
+
     local function SetFarmNoclip(on)
         if on then
             local character = farmPlayer.Character
@@ -10797,7 +10831,7 @@ do
 
             -- ล็อกตัวอยู่ใต้เป้าหมายทุกเฟรม + ทะลุ
             SetFarmNoclip(true)
-            root.CFrame = targetRoot.CFrame * CFrame.new(0, -core.cfg.under_offset, 0)
+            root.CFrame = targetRoot.CFrame * CFrame.new(0, -5, 0)
             root.AssemblyLinearVelocity = Vector3.zero
             root.AssemblyAngularVelocity = Vector3.zero
 
@@ -10941,21 +10975,19 @@ do
         local character = farmPlayer.Character
         local root = GetFarmRoot(character)
 
-        if not root then
-            FarmNotify("ยังไม่พบตัวละคร ลองเปิดอีกครั้งหลังเกิดใหม่")
-            return false
-        end
-
         if farmEnabled then
             return true
         end
 
         farmEnabled = true
-        farmOriginCFrame = root.CFrame
-        farmPlatformCFrame = farmOriginCFrame + Vector3.new(0, FARM_HEIGHT, 0)
-
-        CreateFarmPlatform(farmPlatformCFrame)
-        MoveCharacterToFarm(character)
+        -- ถ้ายังไม่มีตัวละคร ให้เปิดระบบรอไว้ก่อน
+        -- CharacterAdded/guard จะตั้งจุดและวาร์ปทันทีที่เจอตัวละคร
+        if root then
+            farmOriginCFrame = root.CFrame
+            farmPlatformCFrame = farmOriginCFrame + Vector3.new(0, FARM_HEIGHT, 0)
+            CreateFarmPlatform(farmPlatformCFrame)
+            MoveCharacterToFarm(character)
+        end
 
         farmToken += 1
         local myToken = farmToken
@@ -10965,6 +10997,19 @@ do
             while farmEnabled and myToken == farmToken do
                 local currentCharacter = farmPlayer.Character
                 local currentRoot = GetFarmRoot(currentCharacter)
+                local currentHumanoid = currentCharacter
+                    and currentCharacter:FindFirstChildOfClass("Humanoid")
+
+                if currentHumanoid and currentHumanoid.Health <= 0 then
+                    RequestFarmRespawn()
+                end
+
+                if currentRoot and not farmPlatformCFrame then
+                    -- เพิ่งเจอตัวละครหลังจากเปิดระบบตอนยังไม่มีตัว
+                    farmOriginCFrame = currentRoot.CFrame
+                    farmPlatformCFrame = farmOriginCFrame + Vector3.new(0, FARM_HEIGHT, 0)
+                    CreateFarmPlatform(farmPlatformCFrame)
+                end
 
                 if currentRoot and farmPlatformCFrame and not farmReviveBusy then
                     local safePosition =
@@ -10984,7 +11029,17 @@ do
         farmCharacterConnection = farmPlayer.CharacterAdded:Connect(function(characterAdded)
             task.delay(0.6, function()
                 if farmEnabled and characterAdded == farmPlayer.Character then
+                    farmRespawnBusy = false
+                    local newRoot = GetFarmRoot(characterAdded)
+                    if newRoot then
+                        -- หลังเกิดใหม่ให้ใช้ตำแหน่งตัวละครใหม่เป็นฐาน ถ้าระบบยังไม่มีฐาน
+                        if not farmPlatformCFrame then
+                            farmOriginCFrame = newRoot.CFrame
+                            farmPlatformCFrame = farmOriginCFrame + Vector3.new(0, FARM_HEIGHT, 0)
+                            CreateFarmPlatform(farmPlatformCFrame)
+                        end
                     MoveCharacterToFarm(characterAdded)
+                    end
                 end
             end)
         end)
@@ -10998,9 +11053,8 @@ do
         Default = false,
         Callback = function(value)
             if value then
-                if StartFarmTime() then
-                    FarmNotify("เปิดฟาร์มเวลาแล้ว")
-                end
+                StartFarmTime()
+                FarmNotify("เปิดฟาร์มเวลาแล้ว กำลังรอตัวละคร...")
             else
                 StopFarmTime(true)
                 FarmNotify("ปิดฟาร์มเวลาและคืนตำแหน่งเดิมแล้ว")
@@ -12270,6 +12324,9 @@ do
 
         return true
     end
+
+    -- bridge ให้ระบบฟาร์มเวลาสั่งรีสปอนด้วยฟังก์ชันเดียวกัน
+    getgenv().KRYVEX_RequestRespawn = SendRespawnRequest
 
     local function IsMenuVisible()
         local PlayerGui = Player:FindFirstChildOfClass("PlayerGui")
