@@ -1,0 +1,2510 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local RunService = game:GetService("RunService")
+local Lighting = game:GetService("Lighting")
+local StarterGui = game:GetService("StarterGui")
+local Stats = game:GetService("Stats")
+
+local LocalPlayer = Players.LocalPlayer
+
+local KOMAT = loadstring(game:HttpGet("https://raw.githubusercontent.com/infinix1673586-cmd/KRYVEX-Hub-K/refs/heads/main/KRYVEX%20ui%20library%20Test"))()
+
+local Window = KOMAT:CreateWindow({
+    Title = "ใช้ได้ทุกเเมพ",
+    Subtitle = "KRYVEX HUB",
+    Theme = "normal",
+    ThemeAnimation = true,
+})
+
+--=========================================================
+-- แท็บ 6 หมวด
+--=========================================================
+
+local PlayerTab   = Window:CreateTab("ผู้เล่น", "user")
+local MainTab     = Window:CreateTab("เมนูหลัก", "layout-dashboard")
+local FPSTab      = Window:CreateTab("FPS", "monitor")
+local TeleportTab = Window:CreateTab("เทเลพอร์ต", "map-pin")
+local VisualTab   = Window:CreateTab("มองสิ่งต่างๆ", "eye")
+local GreanTab    = Window:CreateTab("เกรียน", "skull")
+
+--=========================================================
+-- Heading ทั้งหมด
+--=========================================================
+
+PlayerTab:CreateHeading({ Title = "ผู้เล่น", Icon = "user" })
+MainTab:CreateHeading({ Title = "เมนูหลัก", Icon = "layout-dashboard" })
+FPSTab:CreateHeading({ Title = "FPS", Icon = "monitor" })
+TeleportTab:CreateHeading({ Title = "เทเลพอร์ต", Icon = "map-pin" })
+VisualTab:CreateHeading({ Title = "มองสิ่งต่างๆ", Icon = "eye" })
+GreanTab:CreateHeading({ Title = "เกรียน", Icon = "skull" })
+
+--=========================================================
+-- HELPERS & GLOBALS
+--=========================================================
+
+local function Notify(Title, Text)
+    pcall(function()
+        StarterGui:SetCore("SendNotification", {
+            Title = Title,
+            Text = Text,
+            Duration = 5,
+        })
+    end)
+end
+
+local SpeedValue   = 16
+local JumpValue    = 50
+local GravityValue = 196.2
+
+local LockSpeed    = false
+local LockJump     = false
+local LockGravity  = false
+local InfiniteJump = false
+local Noclip       = false
+
+local function GetHumanoid()
+    local char = LocalPlayer.Character
+    return char and char:FindFirstChildOfClass("Humanoid")
+end
+
+--=========================================================
+-- 👤 ผู้เล่น
+--=========================================================
+
+local PlayerCols = PlayerTab:CreateColumns({
+    LeftTitle  = "ตัวละคร",
+    RightTitle = "อื่นๆ",
+})
+
+PlayerCols.Left:CreateSlider({
+    Name = "ความเร็ว", Description = "",
+    Min = 16, Max = 300, Default = 16,
+    Callback = function(value)
+        SpeedValue = value
+        local hum = GetHumanoid()
+        if hum and LockSpeed then hum.WalkSpeed = value end
+    end,
+})
+
+PlayerCols.Left:CreateToggle({
+    Name = "เปิดใช้ความเร็ว", Description = "",
+    Default = false,
+    Callback = function(state)
+        LockSpeed = state
+        local hum = GetHumanoid()
+        if hum then hum.WalkSpeed = state and SpeedValue or 16 end
+    end,
+})
+
+PlayerCols.Left:CreateSlider({
+    Name = "กระโดดสูง", Description = "",
+    Min = 50, Max = 500, Default = 50,
+    Callback = function(value)
+        JumpValue = value
+        local hum = GetHumanoid()
+        if hum and LockJump then
+            hum.UseJumpPower = true
+            hum.JumpPower = value
+        end
+    end,
+})
+
+PlayerCols.Left:CreateToggle({
+    Name = "เปิดใช้กระโดดสูง", Description = "",
+    Default = false,
+    Callback = function(state)
+        LockJump = state
+        local hum = GetHumanoid()
+        if hum then
+            hum.UseJumpPower = true
+            hum.JumpPower = state and JumpValue or 50
+        end
+    end,
+})
+
+PlayerCols.Left:CreateSlider({
+    Name = "แรงโน้มถ่วง", Description = "",
+    Min = 0, Max = 500, Default = 196,
+    Callback = function(value)
+        GravityValue = value
+        if LockGravity then workspace.Gravity = value end
+    end,
+})
+
+PlayerCols.Left:CreateToggle({
+    Name = "เปิดใช้แรงโน้มถ่วง", Description = "",
+    Default = false,
+    Callback = function(state)
+        LockGravity = state
+        workspace.Gravity = state and GravityValue or 196.2
+    end,
+})
+
+PlayerCols.Right:CreateToggle({
+    Name = "กระโดดไม่จำกัด", Description = "",
+    Default = false,
+    Callback = function(state) InfiniteJump = state end,
+})
+
+UserInputService.JumpRequest:Connect(function()
+    if InfiniteJump then
+        local hum = GetHumanoid()
+        if hum then hum:ChangeState(Enum.HumanoidStateType.Jumping) end
+    end
+end)
+
+PlayerCols.Right:CreateButton({
+    Name = "รีเซ็ตตัวละคร", Description = "",
+    Callback = function()
+        local hum = GetHumanoid()
+        if hum then
+            hum.Health = 0
+            Notify("KRYVEX HUB", "ทำงานได้สำเร็จ✅")
+        else
+            Notify("KRYVEX HUB", "ไม่สำเร็จ❗")
+        end
+    end,
+})
+
+--=========================================================
+-- 🎛️ เมนูหลัก
+--=========================================================
+
+local FlyEnabled, FlySpeed, FlyNoclip = false, 2, false
+local FlyForce, FlySpin, FlyConnection
+
+local MainCols = MainTab:CreateColumns({
+    LeftTitle  = "การเคลื่อนที่",
+    RightTitle = "อื่นๆ",
+})
+
+MainCols.Left:CreateToggle({
+    Name = "เดินทะลุกำแพง", Description = "",
+    Default = false,
+    Callback = function(state) Noclip = state end,
+})
+
+RunService.Stepped:Connect(function()
+    if not Noclip then return end
+    local char = LocalPlayer.Character
+    if not char then return end
+    for _, part in ipairs(char:GetDescendants()) do
+        if part:IsA("BasePart") and part.CanCollide then part.CanCollide = false end
+    end
+end)
+
+-- ระบบบิน
+local function StopFly()
+    FlyEnabled = false
+    if FlyConnection then FlyConnection:Disconnect(); FlyConnection = nil end
+    if FlyForce then FlyForce:Destroy(); FlyForce = nil end
+    if FlySpin then FlySpin:Destroy(); FlySpin = nil end
+    local hum = GetHumanoid()
+    if hum then hum.PlatformStand = false; hum.AutoRotate = true end
+end
+
+local function StartFly()
+    local char = LocalPlayer.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    local cam = workspace.CurrentCamera
+    if not hum or not root or not cam then return end
+
+    if FlyForce then FlyForce:Destroy() end
+    if FlySpin then FlySpin:Destroy() end
+
+    FlyForce = Instance.new("BodyVelocity", root)
+    FlyForce.Velocity = Vector3.zero; FlyForce.P = 1000; FlyForce.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+
+    FlySpin = Instance.new("BodyGyro", root)
+    FlySpin.P = 10000; FlySpin.MaxTorque = Vector3.new(1e5, 1e5, 1e5); FlySpin.CFrame = root.CFrame
+
+    hum.PlatformStand = true; hum.AutoRotate = false; hum:ChangeState(Enum.HumanoidStateType.Freefall)
+
+    FlyConnection = RunService.Heartbeat:Connect(function()
+        if not FlyEnabled or not root.Parent or not hum.Parent then StopFly(); return end
+        local cCam = workspace.CurrentCamera
+        if not cCam then return end
+        local fwd = cCam.CFrame:VectorToWorldSpace(Vector3.new(0,0,-1))
+        local sid = cCam.CFrame:VectorToWorldSpace(Vector3.new(-1,0,0))
+        local flat = Vector3.new(cCam.CFrame.LookVector.X, 0, cCam.CFrame.LookVector.Z)
+        if flat.Magnitude > 0 then flat = flat.Unit end
+        local move = CFrame.new(Vector3.zero, flat):VectorToObjectSpace(hum.MoveDirection)
+        local push = (fwd * (60 * FlySpeed) * -move.Z) + (sid * (40 * FlySpeed) * -move.X)
+        
+        FlySpin.CFrame = CFrame.new(Vector3.zero, fwd)
+        FlyForce.Velocity = FlyForce.Velocity:Lerp(push, 0.2)
+    end)
+end
+
+local function SetFly(v)
+    FlyEnabled = v
+    if v then StartFly(); Notify("KRYVEX HUB", "ทำงานได้สำเร็จ✅")
+    else StopFly(); Notify("KRYVEX HUB", "ทำงานได้สำเร็จ✅") end
+end
+
+MainCols.Left:CreateSlider({
+    Name = "ความเร็วบิน", Description = "",
+    Min = 1, Max = 20, Default = 2,
+    Callback = function(value) FlySpeed = value end,
+})
+
+MainCols.Left:CreateToggle({
+    Name = "บินได้", Description = "",
+    Default = false,
+    Callback = function(v) SetFly(v) end,
+})
+
+MainCols.Left:CreateToggle({
+    Name = "บินทะลุ", Description = "",
+    Default = false,
+    Callback = function(s) FlyNoclip = s; SetFly(s) end,
+})
+
+RunService.Stepped:Connect(function()
+    if not FlyNoclip or not FlyEnabled then return end
+    local char = LocalPlayer.Character
+    if char then for _, p in ipairs(char:GetDescendants()) do if p:IsA("BasePart") then p.CanCollide = false end end end
+end)
+
+LocalPlayer.CharacterAdded:Connect(function()
+    if FlyConnection then FlyConnection:Disconnect(); FlyConnection = nil end
+    if FlyForce then FlyForce:Destroy(); FlyForce = nil end
+    if FlySpin then FlySpin:Destroy(); FlySpin = nil end
+    if FlyEnabled then task.wait(0.3); StartFly() end
+end)
+
+-- โคลน
+local ClonedModels = {}
+local function SpawnClone()
+    local char = LocalPlayer.Character
+    if not char or not char:FindFirstChild("HumanoidRootPart") then return end
+    char.Archivable = true
+    local clone = char:Clone()
+    char.Archivable = false
+    if not clone then Notify("KRYVEX HUB", "ไม่สำเร็จ❗"); return end
+    clone.Name = "KRYVEX_Clone_" .. math.random(1000, 9999)
+    for _, obj in ipairs(clone:GetDescendants()) do if obj:IsA("Script") or obj:IsA("LocalScript") then obj:Destroy() end end
+    local root = clone:FindFirstChild("HumanoidRootPart")
+    local hum = clone:FindFirstChildOfClass("Humanoid")
+    if root and hum then
+        hum.PlatformStand = true; hum.WalkSpeed = 0; hum.JumpPower = 0; hum.AutoRotate = false
+        root.Anchored = true 
+        for _, part in ipairs(clone:GetChildren()) do if part:IsA("BasePart") then part.CanCollide = false end end
+        root.CFrame = root.CFrame * CFrame.new(math.random(-5, 5), 0, math.random(-5, 5))
+    end
+    clone.Parent = workspace
+    table.insert(ClonedModels, clone)
+end
+
+local function ClearClones()
+    for _, clone in ipairs(ClonedModels) do if clone and clone.Parent then clone:Destroy() end end
+    ClonedModels = {}
+    Notify("KRYVEX HUB", "ทำงานได้สำเร็จ✅")
+end
+
+MainCols.Right:CreateButton({
+    Name = "โคลนตัวเอง", Description = "", Icon = "copy",
+    Callback = function() SpawnClone(); Notify("KRYVEX HUB", "ทำงานได้สำเร็จ✅") end,
+})
+
+MainCols.Right:CreateButton({
+    Name = "ลบโคลนทั้งหมด", Description = "", Icon = "trash",
+    Callback = function() ClearClones() end,
+})
+
+-- Flash
+local FlashLoaded = false
+local FlashEnv = nil
+MainCols.Left:CreateToggle({
+    Name = "เปิดระบบ THE FLASH", Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            if FlashLoaded then Notify("KRYVEX HUB", "กำลังทำงาน.."); return end
+            local success, err = pcall(function()
+                FlashEnv = getfenv()
+                local func = loadstring(game:HttpGet("https://raw.githubusercontent.com/komayma273-cyber/KRYVEX-Hub-K/refs/heads/main/Script%20the%20fast"))
+                if func then setfenv(func, FlashEnv); func() else error("โหลดไม่ได้") end
+            end)
+            if success then FlashLoaded = true; Notify("KRYVEX HUB", "ทำงานได้สำเร็จ✅")
+            else Notify("KRYVEX HUB", "ไม่สำเร็จ❗"); FlashLoaded = false end
+        else
+            local pg = LocalPlayer:FindFirstChild("PlayerGui")
+            if pg and pg:FindFirstChild("KRYVEX_FLASH") then pg.KRYVEX_FLASH:Destroy() end
+            for _, o in ipairs(Lighting:GetChildren()) do if o.Name == "KryvexFlashBloom" or o.Name == "KryvexFlashCC" or o.Name == "KryvexFlashBlur" then o:Destroy() end end
+            local fx = workspace:FindFirstChild("KRYVEX_FLASH_FX"); if fx then fx:Destroy() end
+            local hum = GetHumanoid(); if hum then hum.WalkSpeed = 16; hum.CameraOffset = Vector3.zero end
+            workspace.CurrentCamera.FieldOfView = 70
+            FlashLoaded = false; FlashEnv = nil; Notify("KRYVEX HUB", "ทำงานได้สำเร็จ✅")
+        end
+    end,
+})
+
+--=========================================================
+-- ⚡ ลดเวลากดปุ่ม (HoldDuration) — PlayerTab ฝั่งขวา
+--=========================================================
+
+local PromptEnabled  = false
+local PromptHoldTime = 0.5          -- default 0.5 วิ (ไม่ให้太快)
+local PromptOriginal = {}           -- เก็บ HoldDuration เดิม
+local PromptCache    = {}           -- เก็บ prompt ที่เจอ
+
+-- 🔥 บันทึกค่าเดิม + ตั้งค่าใหม่
+local function ApplyPromptSetting(prompt)
+    if not prompt or not prompt:IsA("ProximityPrompt") then return end
+
+    -- บันทึกค่าเดิมครั้งแรก
+    if PromptOriginal[prompt] == nil then
+        PromptOriginal[prompt] = prompt.HoldDuration
+    end
+
+    -- ตั้งค่าตามสถานะ
+    if PromptEnabled then
+        prompt.HoldDuration = PromptHoldTime
+    else
+        prompt.HoldDuration = PromptOriginal[prompt]
+    end
+end
+
+-- 🔍 สแกน prompt ทั้งหมด (ทำครั้งเดียวตอนเริ่ม)
+local function CacheAllPrompts()
+    PromptCache = {}
+    for _, obj in ipairs(workspace:GetDescendants()) do
+        if obj:IsA("ProximityPrompt") then
+            PromptCache[obj] = true
+            if PromptOriginal[obj] == nil then
+                PromptOriginal[obj] = obj.HoldDuration
+            end
+        end
+    end
+end
+
+-- 🎯 อัปเดตเฉพาะ prompt ใน cache (เร็วกว่า GetDescendants)
+local function UpdateCachedPrompts()
+    for prompt in pairs(PromptCache) do
+        if prompt and prompt.Parent then
+            ApplyPromptSetting(prompt)
+        else
+            -- prompt ถูกทำลาย → ล้าง cache
+            PromptCache[prompt] = nil
+            PromptOriginal[prompt] = nil
+        end
+    end
+end
+
+-- เริ่ม cache ครั้งแรก
+CacheAllPrompts()
+
+-- 🆕 ฟัง prompt ที่เพิ่มทีหลัง
+workspace.DescendantAdded:Connect(function(obj)
+    if obj:IsA("ProximityPrompt") then
+        PromptCache[obj] = true
+        task.defer(function()
+            ApplyPromptSetting(obj)
+        end)
+    end
+end)
+
+-- 🗑️ ฟัง prompt ที่ถูกลบ (กัน memory leak)
+workspace.DescendantRemoving:Connect(function(obj)
+    if obj:IsA("ProximityPrompt") then
+        PromptCache[obj] = nil
+        PromptOriginal[obj] = nil
+    end
+end)
+
+-- 🎮 UI: Slider ปรับเวลา Hold
+PlayerCols.Right:CreateSlider({
+    Name = "เวลากดปุ่ม (Hold)",
+    Description = "",
+    Min = 0, Max = 10, Default = 0.5,
+    Callback = function(value)
+        PromptHoldTime = value
+        -- อัปเดตทันทีถ้าเปิดอยู่
+        if PromptEnabled then
+            UpdateCachedPrompts()
+        end
+    end,
+})
+
+-- 🎮 UI: Toggle เปิด/ปิด
+PlayerCols.Right:CreateToggle({
+    Name = "กำหนดเวลากดปุ่ม",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        PromptEnabled = state
+        UpdateCachedPrompts()
+
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "ทำงานได้สำเร็จ✅"
+                and ("เปิดแล้ว — Hold = " .. PromptHoldTime .. " วิ")
+                or  "ปิดแล้ว — คืนค่า HoldDuration เดิม",
+            Type = state and "success" or "warning",
+            Duration = 3,
+        })
+    end,
+})
+
+-- 🧹 Cleanup เมื่อผู้เล่นออก
+Players.PlayerRemoving:Connect(function()
+    -- ไม่ต้องทำอะไร เพราะ prompt อยู่ใน workspace
+end)
+
+--=========================================================
+-- 🚀 ระบบบูส FPS & แสดง FPS
+--=========================================================
+
+local function smoothPart(part)
+    if not part or not part:IsA("BasePart") then return false end
+    local c = false
+    if part.Material ~= Enum.Material.SmoothPlastic then part.Material = Enum.Material.SmoothPlastic; c = true end
+    if part.Reflectance ~= 0 then part.Reflectance = 0; c = true end
+    if part.CastShadow then part.CastShadow = false; c = true end
+    return c
+end
+
+local function stripDecorations(part)
+    if not part or not part:IsA("BasePart") then return 0 end
+    local r = 0
+    for _, child in ipairs(part:GetChildren()) do
+        if child:IsA("Decal") or child:IsA("Texture") or child:IsA("SurfaceGui") or child:IsA("SurfaceAppearance") then
+            child:Destroy(); r += 1
+        end
+    end
+    return r
+end
+
+local function isTreeModel(obj) return obj and obj:IsA("Model") and string.find(string.lower(obj.Name), "tree") ~= nil end
+local function isGrass(obj)
+    if not obj or not obj:IsA("BasePart") then return false end
+    local name = string.lower(obj.Name)
+    return string.find(name, "grass") or string.find(name, "weed") or string.find(name, "foliage") or string.find(name, "bush")
+end
+local function removeTreeModel(model)
+    if not isTreeModel(model) then return 0 end
+    local r = 0
+    for _, child in ipairs(model:GetDescendants()) do if child:IsA("MeshPart") then child:Destroy(); r += 1 end end
+    return r
+end
+local function removeShadows()
+    Lighting.GlobalShadows = false; Lighting.Brightness = 1; Lighting.OutdoorAmbient = Color3.fromRGB(128, 128, 128); Lighting.Ambient = Color3.fromRGB(128, 128, 128)
+    for _, obj in ipairs(Lighting:GetChildren()) do if obj:IsA("PostEffect") then obj.Enabled = false end end
+end
+
+local function stripAccessories(character)
+    if not character then return 0 end
+    local r = 0
+    for _, obj in ipairs(character:GetChildren()) do
+        if obj:IsA("Accessory") or obj:IsA("Hat") or obj:IsA("Shirt") or obj:IsA("Pants") or obj:IsA("ShirtGraphic") then
+            obj:Destroy(); r += 1
+        end
+    end
+    for _, obj in ipairs(character:GetDescendants()) do if obj:IsA("Decal") then obj.Transparency = 1 end end
+    return r
+end
+local function stripAllPlayersAccessories() for _, plr in ipairs(Players:GetPlayers()) do stripAccessories(plr.Character) end end
+local function hideCharacter(character)
+    if not character then return 0 end
+    local c = 0
+    for _, obj in ipairs(character:GetDescendants()) do
+        if obj:IsA("BasePart") then obj.Transparency = 1; obj.CanCollide = false; c += 1
+        elseif obj:IsA("Decal") then obj.Transparency = 1 end
+    end
+    return c
+end
+local function hideAllOtherPlayers() for _, plr in ipairs(Players:GetPlayers()) do if plr ~= LocalPlayer then hideCharacter(plr.Character) end end end
+local function removeEffects()
+    for _, obj in ipairs(workspace:GetDescendants()) do
+        if obj:IsA("ParticleEmitter") or obj:IsA("Smoke") or obj:IsA("Fire") or obj:IsA("Sparkles") or obj:IsA("Trail") or obj:IsA("Beam") then
+            obj:Destroy()
+        end
+    end
+end
+
+local autoWatchEnabled, stripDecorationsEnabled, removeTreeEnabled, removeClothingEnabled, hidePlayersEnabled, removeEffectsEnabled = false, false, false, false, false, false
+local watchedConnections = {}
+
+local function watchPart(part)
+    if part:GetAttribute("KRYVEX_Watched") then return end
+    part:SetAttribute("KRYVEX_Watched", true)
+    table.insert(watchedConnections, part:GetPropertyChangedSignal("Material"):Connect(function()
+        if autoWatchEnabled and part.Material ~= Enum.Material.SmoothPlastic then part.Material = Enum.Material.SmoothPlastic end
+    end))
+end
+
+local function watchDecorations(part)
+    if part:GetAttribute("KRYVEX_DecoWatched") then return end
+    part:SetAttribute("KRYVEX_DecoWatched", true)
+    table.insert(watchedConnections, part.ChildAdded:Connect(function(child)
+        if stripDecorationsEnabled and (child:IsA("Decal") or child:IsA("Texture") or child:IsA("SurfaceGui") or child:IsA("SurfaceAppearance")) then
+            task.defer(function() if child and child.Parent then child:Destroy() end end)
+        end
+    end))
+end
+
+local function watchCharacter(character)
+    if not character or character:GetAttribute("KRYVEX_CharWatched") then return end
+    character:SetAttribute("KRYVEX_CharWatched", true)
+    table.insert(watchedConnections, character.ChildAdded:Connect(function(child)
+        if removeClothingEnabled and (child:IsA("Accessory") or child:IsA("Hat") or child:IsA("Shirt") or child:IsA("Pants") or child:IsA("ShirtGraphic")) then
+            task.defer(function() if child and child.Parent then child:Destroy() end end)
+        end
+        if hidePlayersEnabled and character ~= LocalPlayer.Character and child:IsA("BasePart") then
+            task.defer(function() if child and child.Parent then child.Transparency = 1; child.CanCollide = false end end)
+        end
+    end))
+    if hidePlayersEnabled and character ~= LocalPlayer.Character then hideCharacter(character) end
+end
+
+local function startAutoWatch(stripDeco, removeTree, removeClothing, hidePlayers, removeEffectsFlag)
+    stripDecorationsEnabled, removeTreeEnabled, removeClothingEnabled, hidePlayersEnabled, removeEffectsEnabled = stripDeco, removeTree, removeClothing, hidePlayers, removeEffectsFlag
+    if autoWatchEnabled then return end
+    autoWatchEnabled = true
+    task.spawn(function()
+        if removeClothingEnabled then stripAllPlayersAccessories() end
+        if hidePlayersEnabled then hideAllOtherPlayers() end
+        if removeEffectsEnabled then removeEffects() end
+        if removeTreeEnabled then
+            for _, obj in ipairs(workspace:GetDescendants()) do if isTreeModel(obj) then removeTreeModel(obj) end end
+            for _, obj in ipairs(workspace:GetDescendants()) do if isGrass(obj) then obj:Destroy() end end
+        end
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("BasePart") then
+                smoothPart(obj); watchPart(obj)
+                if stripDecorationsEnabled then stripDecorations(obj); watchDecorations(obj) end
+            end
+        end
+    end)
+    table.insert(watchedConnections, workspace.DescendantAdded:Connect(function(obj)
+        if not autoWatchEnabled then return end
+        if removeEffectsEnabled and (obj:IsA("ParticleEmitter") or obj:IsA("Smoke") or obj:IsA("Fire") or obj:IsA("Sparkles") or obj:IsA("Trail") or obj:IsA("Beam")) then
+            task.defer(function() if obj and obj.Parent then obj:Destroy() end end); return
+        end
+        if removeTreeEnabled and isTreeModel(obj) then task.defer(function() if obj and obj.Parent then removeTreeModel(obj) end end); return end
+        if removeTreeEnabled and isGrass(obj) then task.defer(function() if obj and obj.Parent then obj:Destroy() end end); return end
+        if obj:IsA("BasePart") then
+            smoothPart(obj); watchPart(obj)
+            if stripDecorationsEnabled then stripDecorations(obj); watchDecorations(obj) end
+        elseif stripDecorationsEnabled and (obj:IsA("Decal") or obj:IsA("Texture") or obj:IsA("SurfaceGui") or obj:IsA("SurfaceAppearance")) then
+            task.defer(function() if obj and obj.Parent then obj:Destroy() end end)
+        end
+    end))
+    for _, plr in ipairs(Players:GetPlayers()) do
+        watchCharacter(plr.Character)
+        table.insert(watchedConnections, plr.CharacterAdded:Connect(function(char)
+            task.wait(0.5)
+            if removeClothingEnabled then stripAccessories(char) end
+            if hidePlayersEnabled and plr ~= LocalPlayer then hideCharacter(char) end
+            watchCharacter(char)
+        end))
+    end
+    table.insert(watchedConnections, Players.PlayerAdded:Connect(function(plr)
+        table.insert(watchedConnections, plr.CharacterAdded:Connect(function(char)
+            task.wait(0.5)
+            if removeClothingEnabled then stripAccessories(char) end
+            if hidePlayersEnabled and plr ~= LocalPlayer then hideCharacter(char) end
+            watchCharacter(char)
+        end))
+    end))
+end
+
+--=========================================================
+-- 🖥️ FPS UI (แบบลอย)
+--=========================================================
+local spaceFPSGui = nil
+local spaceFPSRunning = false
+
+local function createSpaceFPS()
+    local parent
+    pcall(function() parent = gethui and gethui() end)
+    if not parent then pcall(function() parent = game:GetService("CoreGui") end) end
+    if not parent then parent = LocalPlayer:WaitForChild("PlayerGui") end
+    if parent:FindFirstChild("SpaceFPS") then parent.SpaceFPS:Destroy() end
+
+    local gui = Instance.new("ScreenGui")
+    gui.Name = "SpaceFPS"; gui.ResetOnSpawn = false; gui.IgnoreGuiInset = true
+    gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling; gui.Parent = parent
+
+    local frame = Instance.new("Frame", gui)
+    frame.AnchorPoint = Vector2.new(1, 0); frame.Size = UDim2.fromOffset(176, 58)
+    frame.Position = UDim2.new(1, -10, 0, 10); frame.BackgroundColor3 = Color3.fromRGB(14, 14, 18)
+    frame.BackgroundTransparency = 0.05; frame.BorderSizePixel = 0; frame.ClipsDescendants = true
+    Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+
+    local bg = Instance.new("UIGradient", frame)
+    bg.Rotation = 135; bg.Color = ColorSequence.new(Color3.fromRGB(38, 38, 46), Color3.fromRGB(6, 6, 9))
+
+    local stroke = Instance.new("UIStroke", frame)
+    stroke.Thickness = 1.6
+    local strokeGrad = Instance.new("UIGradient", stroke)
+    strokeGrad.Color = ColorSequence.new(Color3.fromRGB(200, 200, 215), Color3.fromRGB(60, 60, 72), Color3.fromRGB(200, 200, 215))
+
+    local bar = Instance.new("Frame", frame)
+    bar.Size = UDim2.new(0, 3, 1, -16); bar.Position = UDim2.fromOffset(8, 8)
+    bar.BorderSizePixel = 0; bar.BackgroundColor3 = Color3.fromRGB(120, 255, 170)
+    Instance.new("UICorner", bar).CornerRadius = UDim.new(1, 0)
+
+    local fpsLabel = Instance.new("TextLabel", frame)
+    fpsLabel.BackgroundTransparency = 1; fpsLabel.Position = UDim2.fromOffset(20, 4)
+    fpsLabel.Size = UDim2.fromOffset(90, 34); fpsLabel.Font = Enum.Font.GothamBlack
+    fpsLabel.Text = "60"; fpsLabel.TextSize = 28; fpsLabel.TextXAlignment = Enum.TextXAlignment.Left
+    fpsLabel.TextColor3 = Color3.fromRGB(235, 235, 245)
+
+    local fpsTag = Instance.new("TextLabel", frame)
+    fpsTag.BackgroundTransparency = 1; fpsTag.Position = UDim2.fromOffset(62, 16)
+    fpsTag.Size = UDim2.fromOffset(40, 18); fpsTag.Font = Enum.Font.GothamBold
+    fpsTag.Text = "FPS"; fpsTag.TextSize = 11; fpsTag.TextXAlignment = Enum.TextXAlignment.Left
+    fpsTag.TextColor3 = Color3.fromRGB(140, 140, 155)
+
+    local pingLabel = Instance.new("TextLabel", frame)
+    pingLabel.BackgroundTransparency = 1; pingLabel.Position = UDim2.fromOffset(20, 36)
+    pingLabel.Size = UDim2.new(1, -28, 0, 16); pingLabel.Font = Enum.Font.Gotham
+    pingLabel.Text = "PING  -- ms"; pingLabel.TextSize = 11; pingLabel.TextXAlignment = Enum.TextXAlignment.Left
+    pingLabel.TextColor3 = Color3.fromRGB(150, 150, 165)
+
+    local dragging, dragStart, startPos
+    frame.InputBegan:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+            dragging = true; dragStart = i.Position; startPos = frame.Position
+        end
+    end)
+    UserInputService.InputChanged:Connect(function(i)
+        if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+            local d = i.Position - dragStart
+            frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+        end
+    end)
+    UserInputService.InputEnded:Connect(function(i)
+        if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then dragging = false end
+    end)
+
+    local frames, elapsed, smooth = 0, 0, 60
+    task.spawn(function()
+        while spaceFPSRunning and gui.Parent do
+            local dt = RunService.RenderStepped:Wait()
+            strokeGrad.Rotation = (strokeGrad.Rotation + dt * 60) % 360
+            frames += 1; elapsed += dt
+            if elapsed >= 0.4 then
+                smooth = smooth + (frames / elapsed - smooth) * 0.5
+                frames, elapsed = 0, 0
+                local f = math.floor(smooth + 0.5); fpsLabel.Text = tostring(f)
+                local col = f >= 50 and Color3.fromRGB(120, 255, 170) or (f >= 30 and Color3.fromRGB(255, 215, 110) or Color3.fromRGB(255, 95, 95))
+                bar.BackgroundColor3 = col
+                TweenService:Create(fpsLabel, TweenInfo.new(0.3), { TextColor3 = col:Lerp(Color3.new(1, 1, 1), 0.6) }):Play()
+                local ok, ping = pcall(function() return Stats.Network.ServerStatsItem["Data Ping"]:GetValue() end)
+                pingLabel.Text = ok and ("PING  " .. math.floor(ping) .. " ms") or "PING  -- ms"
+            end
+        end
+    end)
+    spaceFPSGui = gui
+end
+
+local function startSpaceFPS() if spaceFPSRunning then return end; spaceFPSRunning = true; createSpaceFPS() end
+local function stopSpaceFPS() spaceFPSRunning = false; if spaceFPSGui then spaceFPSGui:Destroy(); spaceFPSGui = nil end end
+
+--=========================================================
+-- 🎮 UI แบ่งคอลัมน์ซ้าย-ขวา
+--=========================================================
+
+local FPSCols = FPSTab:CreateColumns({
+    LeftTitle  = "ปุ่มบูส",
+    RightTitle = "แสดงผล FPS",
+})
+
+-- ⬅️ ฝั่งซ้าย: ปุ่มบูส
+FPSCols.Left:CreateButton({
+    Name = "บูส V1", Description = "",
+    Callback = function()
+        startAutoWatch(false, false, false, false, false)
+        for _, obj in ipairs(workspace:GetDescendants()) do if obj:IsA("BasePart") then smoothPart(obj) end end
+        Notify("บูส FPS V1", "ทำงานได้สำเร็จ✅")
+    end,
+})
+
+FPSCols.Left:CreateButton({
+    Name = "บูส V1.5", Description = "",
+    Callback = function()
+        startAutoWatch(true, false, false, false, false)
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("BasePart") then smoothPart(obj); stripDecorations(obj); watchDecorations(obj) end
+        end
+        Notify("บูส FPS V1.5", "ทำงานได้สำเร็จ✅")
+    end,
+})
+
+FPSCols.Left:CreateButton({
+    Name = "บูส V2", Description = "",
+    Callback = function()
+        startAutoWatch(true, true, false, false, false)
+        for _, obj in ipairs(workspace:GetDescendants()) do if isTreeModel(obj) then removeTreeModel(obj) end end
+        for _, obj in ipairs(workspace:GetDescendants()) do if isGrass(obj) then obj:Destroy() end end
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("BasePart") then smoothPart(obj); stripDecorations(obj); watchDecorations(obj) end
+        end
+        Notify("บูส FPS V2", "ทำงานได้สำเร็จ✅")
+    end,
+})
+
+FPSCols.Left:CreateButton({
+    Name = "บูส V3", Description = "",
+    Callback = function()
+        startAutoWatch(true, true, true, false, false)
+        removeShadows(); stripAllPlayersAccessories()
+        for _, obj in ipairs(workspace:GetDescendants()) do if isTreeModel(obj) then removeTreeModel(obj) end end
+        for _, obj in ipairs(workspace:GetDescendants()) do if isGrass(obj) then obj:Destroy() end end
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("BasePart") then smoothPart(obj); stripDecorations(obj); watchDecorations(obj) end
+        end
+        Notify("บูส FPS V3", "ทำงานได้สำเร็จ✅")
+    end,
+})
+
+FPSCols.Left:CreateButton({
+    Name = "บูส V4", Description = "",
+    Callback = function()
+        startAutoWatch(true, true, true, true, true)
+        removeShadows(); stripAllPlayersAccessories(); hideAllOtherPlayers(); removeEffects()
+        for _, obj in ipairs(workspace:GetDescendants()) do if isTreeModel(obj) then removeTreeModel(obj) end end
+        for _, obj in ipairs(workspace:GetDescendants()) do if isGrass(obj) then obj:Destroy() end end
+        for _, obj in ipairs(workspace:GetDescendants()) do
+            if obj:IsA("BasePart") then smoothPart(obj); stripDecorations(obj); watchDecorations(obj) end
+        end
+        Notify("บูส FPS V4", "ทำงานได้สำเร็จ✅")
+    end,
+})
+
+-- ➡️ ฝั่งขวา: แสดง FPS
+FPSCols.Right:CreateToggle({
+    Name = "แสดง FPS",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            startSpaceFPS()
+            Notify("แสดง FPS", "ทำงานได้สำเร็จ✅")
+        else
+            stopSpaceFPS()
+            Notify("แสดง FPS", "ทำงานได้สำเร็จ✅")
+        end
+    end,
+})
+
+--=========================================================
+-- 🔄 อัปเดตค่าตลอดเวลา (Heartbeat)
+--=========================================================
+
+RunService.Heartbeat:Connect(function()
+    local hum = GetHumanoid()
+    if not hum then return end
+    if LockSpeed   then hum.WalkSpeed = SpeedValue end
+    if LockJump    then hum.UseJumpPower = true; hum.JumpPower = JumpValue end
+    if LockGravity then workspace.Gravity = GravityValue end
+end)
+
+--=========================================================
+-- ☁️ เดินบนอากาศ (Invisible Platform)
+--=========================================================
+
+local AirWalkEnabled = false
+local AirWalkPlatform = nil
+local AirWalkConnection = nil
+local LastGroundPos = nil
+
+local function Notify(title, text)
+    Window:Notify({
+        Title = title,
+        Content = "ทำงานได้สำเร็จ✅",
+        Type = "success",
+        Duration = 3
+    })
+end
+
+local function StopAirWalk()
+    AirWalkEnabled = false
+    if AirWalkConnection then AirWalkConnection:Disconnect(); AirWalkConnection = nil end
+    if AirWalkPlatform then AirWalkPlatform:Destroy(); AirWalkPlatform = nil end
+    LastGroundPos = nil
+end
+
+local function StartAirWalk()
+    local char = LocalPlayer.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    local root = char and char:FindFirstChild("HumanoidRootPart")
+    if not hum or not root then return end
+
+    -- สร้าง Part ล่องหนรอไว้
+    if not AirWalkPlatform then
+        AirWalkPlatform = Instance.new("Part")
+        AirWalkPlatform.Name = "KRYVEX_AirWalk"
+        AirWalkPlatform.Size = Vector3.new(6, 1, 6)
+        AirWalkPlatform.Anchored = true
+        AirWalkPlatform.CanCollide = true
+        AirWalkPlatform.Transparency = 1 -- โปร่งใสสนิท
+        AirWalkPlatform.Parent = workspace
+    end
+
+    if not AirWalkConnection then
+        AirWalkConnection = RunService.Heartbeat:Connect(function()
+            if not AirWalkEnabled then return end
+            local char = LocalPlayer.Character
+            local hum = char and char:FindFirstChildOfClass("Humanoid")
+            local root = char and char:FindFirstChild("HumanoidRootPart")
+            
+            if root and hum and AirWalkPlatform then
+                -- 1. เช็กว่าเหยียบพื้นอยู่ไหม (FloorMaterial ไม่ใช่ Air)
+                if hum.FloorMaterial ~= Enum.Material.Air then
+                    -- ถ้าเหยียบพื้นอยู่ ให้จำตำแหน่งพื้นปัจจุบันไว้
+                    local feetOffset = (hum.RigType == Enum.HumanoidRigType.R15 and hum.HipHeight + root.Size.Y / 2 or 3)
+                    LastGroundPos = Vector3.new(root.Position.X, root.Position.Y - feetOffset - 0.5, root.Position.Z)
+                else
+                    -- 2. ถ้าลอยอยู่กลางอากาศ (ไม่เหยียบพื้น)
+                    if LastGroundPos then
+                        -- ย้าย Part ล่องหนไปที่ตำแหน่งที่เคยเหยียบครั้งล่าสุด
+                        AirWalkPlatform.CFrame = CFrame.new(LastGroundPos)
+                    end
+                end
+            end
+        end)
+    end
+end
+
+-- 🎮 ปุ่มใน UI
+MainCols.Left:CreateToggle({
+    Name = "เดินบนอากาศ",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        AirWalkEnabled = state
+        if state then
+            StartAirWalk()
+            Notify("KRYVEX HUB", "ทำงานได้สำเร็จ✅")
+        else
+            StopAirWalk()
+            Window:Notify({
+                Title = "KRYVEX HUB",
+                Content = "ทำงานได้สำเร็จ✅",
+                Type = "warning",
+                Duration = 3
+            })
+        end
+    end,
+})
+
+-- ล้างค่าเมื่อเกิดใหม่
+LocalPlayer.CharacterAdded:Connect(function()
+    if AirWalkEnabled then
+        task.wait(0.5)
+        if AirWalkPlatform then AirWalkPlatform:Destroy(); AirWalkPlatform = nil end
+        StartAirWalk()
+    end
+end)
+
+--=========================================================
+-- 👁️ มองสิ่งต่างๆ (Visual Tab)
+--=========================================================
+
+local VisualCols = VisualTab:CreateColumns({
+    LeftTitle  = "ผู้เล่น",
+    RightTitle = "อื่นๆ",
+})
+
+--=========================================================
+-- 1. 🎨 แสดงสีขอบตัวผู้เล่น (Highlight ESP)
+--=========================================================
+local ESPEnabled = false
+local ESPHighlights = {}
+
+local function ClearESP()
+    for plr, hl in pairs(ESPHighlights) do
+        if hl and hl.Parent then hl:Destroy() end
+    end
+    ESPHighlights = {}
+end
+
+local function ApplyESP(plr)
+    if plr == LocalPlayer then return end
+    if ESPHighlights[plr] and ESPHighlights[plr].Parent then return end
+    if not plr.Character then return end
+
+    local highlight = Instance.new("Highlight")
+    highlight.Name = "KRYVEX_ESP"
+    highlight.Adornee = plr.Character
+    highlight.FillColor = Color3.fromRGB(255, 0, 0)       
+    highlight.FillTransparency = 0.8                     
+    highlight.OutlineColor = Color3.fromRGB(255, 255, 255) 
+    highlight.OutlineTransparency = 0                    
+    highlight.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop 
+    highlight.Parent = plr.Character
+    ESPHighlights[plr] = highlight
+end
+
+VisualCols.Left:CreateToggle({
+    Name = "แสดงสีขอบตัวผู้เล่น",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        ESPEnabled = state
+        if state then
+            for _, plr in ipairs(Players:GetPlayers()) do ApplyESP(plr) end
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+        else
+            ClearESP()
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+        end
+    end,
+})
+
+--=========================================================
+-- 2. 📍 แสดงเส้นโยงไปผู้เล่น (Tracer ESP)
+--=========================================================
+local TracerEnabled = false
+local Tracers = {} 
+local TracerColor = Color3.fromRGB(150, 150, 150)
+
+local function ClearTracers()
+    for plr, line in pairs(Tracers) do
+        if line then line:Remove() end
+    end
+    Tracers = {}
+end
+
+VisualCols.Left:CreateToggle({
+    Name = "แสดงเส้นโยงไปผู้เล่น",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        TracerEnabled = state
+        if state then
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+        else
+            ClearTracers()
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+        end
+    end,
+})
+
+--=========================================================
+-- 3. 📛 แสดงชื่อผู้เล่นทั้งหมด (Name ESP) - แก้บัคค้างแล้ว
+--=========================================================
+local NameESPEnabled = false
+local NameESPGui = {}
+
+local function ClearNameESP()
+    for plr, gui in pairs(NameESPGui) do
+        if gui and gui.Parent then gui:Destroy() end
+    end
+    NameESPGui = {}
+end
+
+local function ApplyNameESP(plr)
+    if plr == LocalPlayer then return end
+    if NameESPGui[plr] and NameESPGui[plr].Parent then return end
+    if not plr.Character or not plr.Character:FindFirstChild("Head") then return end
+
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "KRYVEX_NameESP"
+    billboard.Adornee = plr.Character.Head
+    
+    -- 🔥 แก้บัคค้าง: ลดขนาด, ปิด TextScaled, จำกัดระยะ
+    billboard.Size = UDim2.new(0, 100, 0, 30) 
+    billboard.StudsOffset = Vector3.new(0, 2.5, 0)
+    billboard.AlwaysOnTop = true
+    billboard.LightInfluence = 1 
+    billboard.MaxDistance = 200 
+
+    local textLabel = Instance.new("TextLabel")
+    textLabel.Parent = billboard
+    textLabel.BackgroundTransparency = 1
+    textLabel.Size = UDim2.new(1, 0, 1, 0)
+    textLabel.Font = Enum.Font.GothamBold
+    
+    -- 🔥 ใช้ขนาดฟอนต์คงที่ ไม่ใช้ TextScaled
+    textLabel.TextSize = 14 
+    textLabel.TextScaled = false 
+    
+    textLabel.Text = plr.Name
+    textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+    textLabel.TextStrokeTransparency = 0
+    textLabel.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+    textLabel.TextWrapped = false
+
+    billboard.Parent = plr.Character.Head
+    NameESPGui[plr] = billboard
+end
+
+VisualCols.Left:CreateToggle({
+    Name = "แสดงชื่อผู้เล่นทั้งหมด",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        NameESPEnabled = state
+        if state then
+            for _, plr in ipairs(Players:GetPlayers()) do ApplyNameESP(plr) end
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+        else
+            ClearNameESP()
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+        end
+    end,
+})
+
+--=========================================================
+-- 🔥 ลูปวาดเส้น (RenderStepped สำหรับ Tracer)
+--=========================================================
+RunService.RenderStepped:Connect(function()
+    if not TracerEnabled then return end
+    local camera = workspace.CurrentCamera
+    if not camera then return end
+
+    local screenSize = camera.ViewportSize
+    local startPos = Vector2.new(screenSize.X / 2, 0) 
+
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer and plr.Character and plr.Character:FindFirstChild("HumanoidRootPart") then
+            if not Tracers[plr] then
+                local line = Drawing.new("Line")
+                line.Color = TracerColor
+                line.Thickness = 2
+                line.Transparency = 1
+                line.Visible = false
+                Tracers[plr] = line
+            end
+
+            local line = Tracers[plr]
+            local root = plr.Character.HumanoidRootPart
+            local vector, onScreen = camera:WorldToViewportPoint(root.Position)
+
+            if onScreen then
+                line.From = startPos
+                line.To = Vector2.new(vector.X, vector.Y)
+                line.Visible = true
+            else
+                line.Visible = false
+            end
+        end
+    end
+end)
+
+--=========================================================
+-- 🔥 ลูป AUTO-FIX (แก้ปัญหาตาย/เกิดใหม่แล้วระบบหาย)
+--=========================================================
+task.spawn(function()
+    while task.wait(1) do
+        -- เช็ก ESP ขอบ
+        if ESPEnabled then
+            for _, plr in ipairs(Players:GetPlayers()) do
+                if plr ~= LocalPlayer and plr.Character then
+                    if not ESPHighlights[plr] or not ESPHighlights[plr].Parent then
+                        ApplyESP(plr)
+                    end
+                end
+            end
+        end
+
+        -- เช็ก ชื่อผู้เล่น
+        if NameESPEnabled then
+            for _, plr in ipairs(Players:GetPlayers()) do
+                if plr ~= LocalPlayer and plr.Character then
+                    if not NameESPGui[plr] or not NameESPGui[plr].Parent then
+                        ApplyNameESP(plr)
+                    end
+                end
+            end
+        end
+    end
+end)
+
+--=========================================================
+-- ล้างค่าทิ้งเมื่อผู้เล่นออกจากเซิร์ฟเวอร์
+--=========================================================
+Players.PlayerRemoving:Connect(function(plr)
+    if Tracers[plr] then Tracers[plr]:Remove(); Tracers[plr] = nil end
+    if ESPHighlights[plr] then ESPHighlights[plr] = nil end
+    if NameESPGui[plr] then NameESPGui[plr] = nil end
+end)
+
+--=========================================================
+-- 🩸 แสดงหลอดเลือดผู้เล่น (Health Bar ESP) - เวอร์ชันสมบูรณ์
+--=========================================================
+
+local HealthESPEnabled = false
+local HealthESPGui = {}
+
+local function ClearHealthESP()
+    for plr, gui in pairs(HealthESPGui) do
+        if gui and gui.Parent then gui:Destroy() end
+    end
+    HealthESPGui = {}
+end
+
+local function ApplyHealthESP(plr)
+    if plr == LocalPlayer then return end
+    if HealthESPGui[plr] and HealthESPGui[plr].Parent then return end
+    if not plr.Character or not plr.Character:FindFirstChild("Head") then return end
+    
+    local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+    if not hum then return end
+
+    local billboard = Instance.new("BillboardGui")
+    billboard.Name = "KRYVEX_HealthESP"
+    billboard.Adornee = plr.Character.Head
+    billboard.Size = UDim2.new(0, 80, 0, 10)
+    billboard.StudsOffset = Vector3.new(0, 1.8, 0)
+    billboard.AlwaysOnTop = true
+    billboard.LightInfluence = 1
+    billboard.MaxDistance = 200
+
+    local bg = Instance.new("Frame")
+    bg.Parent = billboard
+    bg.Size = UDim2.new(1, 0, 1, 0)
+    bg.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    bg.BorderSizePixel = 1
+    bg.BorderColor3 = Color3.fromRGB(255, 255, 255)
+
+    local fill = Instance.new("Frame")
+    fill.Parent = bg
+    fill.Size = UDim2.new(1, 0, 1, 0)
+    fill.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+    fill.BorderSizePixel = 0
+    fill.Name = "HealthFill"
+
+    local text = Instance.new("TextLabel")
+    text.Parent = bg
+    text.Size = UDim2.new(1, 0, 1, 0)
+    text.BackgroundTransparency = 1
+    text.Font = Enum.Font.GothamBold
+    text.TextSize = 8
+    text.TextScaled = false
+    text.TextColor3 = Color3.fromRGB(255, 255, 255)
+    text.TextStrokeTransparency = 0
+    text.Text = math.floor(hum.Health) .. " / " .. math.floor(hum.MaxHealth)
+
+    billboard.Parent = plr.Character.Head
+    HealthESPGui[plr] = billboard
+end
+
+local function UpdateHealthBar(plr)
+    local gui = HealthESPGui[plr]
+    if not gui or not gui.Parent then return end
+    local char = plr.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if not hum then return end
+
+    local fill = gui:FindFirstChild("Frame") and gui.Frame:FindFirstChild("HealthFill")
+    local text = gui:FindFirstChild("Frame") and gui.Frame:FindFirstChild("TextLabel")
+
+    if fill and text then
+        local healthPct = math.clamp(hum.Health / hum.MaxHealth, 0, 1)
+        fill.Size = UDim2.new(healthPct, 0, 1, 0)
+        
+        if healthPct > 0.6 then
+            fill.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+        elseif healthPct > 0.3 then
+            fill.BackgroundColor3 = Color3.fromRGB(255, 200, 0)
+        else
+            fill.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+        end
+        text.Text = math.floor(hum.Health) .. " / " .. math.floor(hum.MaxHealth)
+    end
+end
+
+-- ฟังก์ชันดักจับผู้เล่นคนนั้นเกิดใหม่
+local function HookPlayerHealth(plr)
+    if plr == LocalPlayer then return end
+    plr.CharacterAdded:Connect(function(char)
+        task.wait(0.5) -- รอให้หัวโหลดเสร็จ
+        if HealthESPEnabled then
+            ApplyHealthESP(plr)
+        end
+    end)
+end
+
+-- ดักจับผู้เล่นที่มีอยู่แล้วในเซิร์ฟ
+for _, plr in ipairs(Players:GetPlayers()) do HookPlayerHealth(plr) end
+-- ดักจับผู้เล่นที่เพิ่งเข้ามาใหม่
+Players.PlayerAdded:Connect(HookPlayerHealth)
+
+-- 🎮 ปุ่มใน UI
+VisualCols.Left:CreateToggle({
+    Name = "แสดงหลอดเลือดผู้เล่น",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        HealthESPEnabled = state
+        if state then
+            for _, plr in ipairs(Players:GetPlayers()) do ApplyHealthESP(plr) end
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+        else
+            ClearHealthESP()
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+        end
+    end,
+})
+
+-- ลูปอัปเดตเลือด Real-time
+task.spawn(function()
+    while task.wait(0.2) do
+        if HealthESPEnabled then
+            for _, plr in ipairs(Players:GetPlayers()) do
+                if plr ~= LocalPlayer and plr.Character then
+                    if not HealthESPGui[plr] or not HealthESPGui[plr].Parent then
+                        ApplyHealthESP(plr) -- Auto-Fix
+                    else
+                        UpdateHealthBar(plr) -- อัปเดตหลอดเลือด
+                    end
+                end
+            end
+        end
+    end
+end)
+
+Players.PlayerRemoving:Connect(function(plr)
+    if HealthESPGui[plr] then HealthESPGui[plr] = nil end
+end)
+
+--=========================================================
+-- 💀 Body Modifier (ขากุด / หัวล่องหน)
+--=========================================================
+
+local BodyModStatus = {
+    Korblox = false,
+    Headless = false,
+}
+
+local function ApplyBodyMod()
+    getgenv().Setting = {
+        ["Body"] = {
+            ["Korblox"] = BodyModStatus.Korblox,
+            ["Headless"] = BodyModStatus.Headless,
+        },
+    }
+    
+    -- ใช้ pcall กัน Error ในกรณีที่โหลดลิงก์ไม่ได้
+    pcall(function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/khen791/script-khen/refs/heads/main/KorbloxAndHeadless.txt", true))()
+    end)
+end
+
+-- 🦵 Toggle ขากุด
+PlayerCols.Right:CreateToggle({
+    Name = "ขากุด (Korblox)",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        BodyModStatus.Korblox = state
+        ApplyBodyMod()
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 2 })
+    end,
+})
+
+-- 👻 Toggle หัวล่องหน
+PlayerCols.Right:CreateToggle({
+    Name = "หัวล่องหน (Headless)",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        BodyModStatus.Headless = state
+        ApplyBodyMod()
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 2 })
+    end,
+})
+
+-- ☠️ ปุ่มรีเซ็ต
+PlayerCols.Right:CreateButton({
+    Name = "รีเซ็ตบอดี้",
+    Description = "",
+    Icon = "rotate-ccw",
+    Callback = function()
+        BodyModStatus.Korblox = false
+        BodyModStatus.Headless = false
+        ApplyBodyMod()
+        
+        -- ฆ่าตัวละครเพื่อรีเซ็ต
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum then
+            hum.Health = 0
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+        end
+    end,
+})
+
+--=========================================================
+-- 🚀 ระบบดีดตัวเอง (Fun / Troll)
+--=========================================================
+
+local SpinSpeed = 60 -- ความเร็วในการหมุนเริ่มต้น
+
+-- ฟังก์ชันดีดตัว
+local function LaunchSelf(isHeavy)
+    local char = LocalPlayer.Character
+    if not char then return end
+    
+    local root = char:FindFirstChild("HumanoidRootPart")
+    if not root then return end
+
+    -- ล้างของเก่าถ้ามี
+    local oldSpin = root:FindFirstChild("KRYVEX_Spin")
+    if oldSpin then oldSpin:Destroy() end
+
+    if isHeavy then
+        -- 🔥 ดีดหนักกว่าเดิม (กระเด็นข้าง + หมุน)
+        local side = math.random(0,1) == 0 and -1 or 1
+        local force = Vector3.new(150 * side, 100, 80) -- แรงดีดเยอะขึ้น
+        root.Velocity = force
+        
+        local spin = Instance.new("BodyAngularVelocity")
+        spin.Name = "KRYVEX_Spin"
+        spin.MaxTorque = Vector3.new(999999,999999,999999)
+        spin.AngularVelocity = Vector3.new(SpinSpeed * 2, SpinSpeed * 2, SpinSpeed * 2) -- หมุนเร็วกว่าเดิม 2 เท่า
+        spin.Parent = root
+        
+        task.delay(2, function() if spin then spin:Destroy() end end)
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+    else
+        -- 🚀 ดีดตัวเอง (กระเด็นขึ้นฟ้า + หมุน)
+        root.Velocity = Vector3.new(0, 120, 0) -- ดีดขึ้นฟ้า
+        
+        local spin = Instance.new("BodyAngularVelocity")
+        spin.Name = "KRYVEX_Spin"
+        spin.MaxTorque = Vector3.new(999999,999999,999999)
+        spin.AngularVelocity = Vector3.new(SpinSpeed, SpinSpeed, SpinSpeed)
+        spin.Parent = root
+        
+        task.delay(1.5, function() if spin then spin:Destroy() end end)
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+    end
+end
+
+-- 🎮 ปุ่มดีดตัวเอง
+MainCols.Right:CreateButton({
+    Name = "ดีดตัวเอง",
+    Description = "",
+    Icon = "arrow-up",
+    Callback = function()
+        LaunchSelf(false)
+    end,
+})
+
+-- 🎮 ปุ่มดีดหนักกว่าเดิม
+MainCols.Right:CreateButton({
+    Name = "ดีดหนักกว่าเดิม",
+    Description = "",
+    Icon = "zap",
+    Callback = function()
+        LaunchSelf(true)
+    end,
+})
+
+--=========================================================
+-- 📷 ระบบ Shiftlock (รันจากลิงก์)
+--=========================================================
+
+local ShiftlockLoaded = false
+local ShiftlockEnv = nil
+
+MainCols.Left:CreateToggle({
+    Name = "ชิดล็อก",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            if ShiftlockLoaded then
+                Window:Notify({ Title = "KRYVEX HUB", Content = "กำลังทำงาน..", Type = "info", Duration = 3 })
+                return
+            end
+
+            local success, err = pcall(function()
+                -- 🔥 สร้าง Environment ใหม่เพื่อแยกตัวแปร
+                ShiftlockEnv = getfenv()
+                
+                -- 🔥 ดึงโค้ดจากลิงก์ ScriptBlox
+                local code = game:HttpGet("https://scriptblox.com/raw/Universal-Script-Shiftlock-script-42373")
+                
+                -- 🔥 โหลดโค้ดและรัน
+                local func = loadstring(code)
+                if func then
+                    setfenv(func, ShiftlockEnv)
+                    func() -- รันสคริปต์
+                else
+                    error("ไม่สามารถโหลดสคริปต์ได้")
+                end
+            end)
+
+            if success then
+                ShiftlockLoaded = true
+                Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+            else
+                Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 5 })
+                ShiftlockLoaded = false
+            end
+        else
+            -- ==========================================
+            -- 🛑 ส่วนของการ "ปิด" (Clean up)
+            -- ==========================================
+            
+            -- 1. พยายามลบ GUI ที่สคริปต์อาจจะสร้าง
+            local playerGui = LocalPlayer:FindFirstChild("PlayerGui")
+            if playerGui then
+                local shiftGui = playerGui:FindFirstChild("ShiftlockGui") or playerGui:FindFirstChild("ShiftLock") or playerGui:FindFirstChild("Shiftlock")
+                if shiftGui then shiftGui:Destroy() end
+            end
+
+            -- 2. คืนค่ากล้องและเมาส์
+            local camera = workspace.CurrentCamera
+            if camera then camera.CameraType = Enum.CameraType.Custom end
+            UserInputService.MouseBehavior = Enum.MouseBehavior.Default
+
+            -- 3. ล้างตัวแปร (ทำลาย Environment ทิ้ง)
+            ShiftlockLoaded = false
+            ShiftlockEnv = nil
+
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+        end
+    end,
+})
+
+--=========================================================
+-- 🚀 เทเลพอร์ต (Teleport Tab)
+--=========================================================
+
+local TeleportCols = TeleportTab:CreateColumns({
+    LeftTitle  = "นั่งหัวผู้เล่น",
+    RightTitle = "อื่นๆ",
+})
+
+local SelectedPlayerName = nil
+local RideWeld = nil
+local IsRiding = false
+
+local playerOptions = {}
+for _, plr in ipairs(Players:GetPlayers()) do
+    if plr ~= LocalPlayer then
+        table.insert(playerOptions, plr.Name)
+    end
+end
+
+TeleportCols.Left:CreateDropdown({
+    Name = "เลือกผู้เล่น",
+    Description = "",
+    Options = playerOptions,
+    Default = nil,
+    Callback = function(selected)
+        SelectedPlayerName = selected
+    end,
+})
+
+-- ฟังก์ชันหยุด
+local function StopRide()
+    IsRiding = false
+    if RideWeld then
+        RideWeld:Destroy()
+        RideWeld = nil
+    end
+    local hum = GetHumanoid()
+    if hum then 
+        hum.PlatformStand = false
+        hum.Sit = false 
+    end
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 2 })
+end
+
+-- ฟังก์ชันเริ่ม
+local function StartRide()
+    if not SelectedPlayerName or SelectedPlayerName == "" then
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 3 })
+        return
+    end
+
+    local targetPlayer = Players:FindFirstChild(SelectedPlayerName)
+    if not targetPlayer or not targetPlayer.Character then
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 3 })
+        return
+    end
+
+    local myChar = LocalPlayer.Character
+    local myRoot = myChar and myChar:FindFirstChild("HumanoidRootPart")
+    local myHum = myChar and myChar:FindFirstChildOfClass("Humanoid")
+    local targetHead = targetPlayer.Character:FindFirstChild("Head")
+
+    if not myRoot or not myHum or not targetHead then
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 3 })
+        return
+    end
+
+    -- ล้างของเก่า
+    if RideWeld then RideWeld:Destroy() end
+    
+    IsRiding = true
+
+    -- 🔥 1. ขยับตัวเราไปบนหัวเป้าหมายก่อน
+    local targetPos = targetHead.Position + Vector3.new(0, 1.5, 0)
+    myRoot.CFrame = CFrame.new(targetPos, targetPos + targetHead.CFrame.LookVector)
+    myRoot.Velocity = Vector3.zero
+
+    -- 🔥 2. สั่งให้ตัวละครนั่ง (ไม่ต้องใช้ PlatformStand แล้ว)
+    myHum.Sit = true
+
+    -- 🔥 3. ใช้ Weld เชื่อมตัวเราไว้กับหัวเป้าหมาย (จะได้ไม่ต้องล็อก CFrame ในลูป)
+    RideWeld = Instance.new("WeldConstraint")
+    RideWeld.Part0 = myRoot
+    RideWeld.Part1 = targetHead
+    RideWeld.Parent = myRoot
+
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+end
+
+-- 🎮 Toggle เปิด/ปิด
+TeleportCols.Left:CreateToggle({
+    Name = "นั่งหัว",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            StartRide()
+        else
+            StopRide()
+        end
+    end,
+})
+
+--=========================================================
+-- 🪂 ระบบกันตก (Anti-Fall)
+--=========================================================
+
+local AntiFallEnabled = false
+local LastSafePos = nil
+local LastGroundedTime = 0
+local AntiFallConnection = nil
+
+local function StopAntiFall()
+    AntiFallEnabled = false
+    if AntiFallConnection then
+        AntiFallConnection:Disconnect()
+        AntiFallConnection = nil
+    end
+    LastSafePos = nil
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+end
+
+local function StartAntiFall()
+    AntiFallEnabled = true
+    LastGroundedTime = os.clock()
+
+    -- ใช้ Heartbeat ตรวจสอบตลอดเวลาแบบไม่กินสเปค
+    AntiFallConnection = RunService.Heartbeat:Connect(function()
+        if not AntiFallEnabled then return end
+        
+        local char = LocalPlayer.Character
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+        
+        if not hum or not root then return end
+
+        local now = os.clock()
+
+        -- 🔥 1. ถ้าเหยียบพื้นอยู่ ให้อัปเดตตำแหน่งที่ปลอดภัยล่าสุด (อัปเดตทุก 0.5 วินาที เพื่อไม่ให้กินสเปค)
+        if hum.FloorMaterial ~= Enum.Material.Air then
+            if now - LastGroundedTime > 0.5 then
+                LastSafePos = root.Position
+                LastGroundedTime = now
+            end
+        else
+            -- 🔥 2. ถ้าลอยอยู่กลางอากาศ ให้เช็กว่ากำลัง "ร่วงหล่น" หรือ "กระโดด"
+            -- ถ้าความเร็ว Y ติดลบมากๆ (ร่วงลง) และตกลงมาไกลแล้ว
+            if root.Velocity.Y < -50 and LastSafePos then
+                -- เช็กว่าตกลงมาไกลพอสมควรไหม (เช่น ต่ำกว่าจุดเซฟ 30 studs)
+                if root.Position.Y < LastSafePos.Y - 30 then
+                    -- 🔥 วาร์ปกลับจุดปลอดภัย!
+                    root.CFrame = CFrame.new(LastSafePos)
+                    root.Velocity = Vector3.zero
+                    
+                    Window:Notify({ 
+                        Title = "KRYVEX HUB", 
+                        Content = "ทำงานได้สำเร็จ✅", 
+                        Type = "success", 
+                        Duration = 2 
+                    })
+                end
+            end
+        end
+    end)
+
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+end
+
+-- 🎮 ปุ่ม Toggle ใน UI (ย้ายมาอยู่ฝั่งขวาของแท็บเทเลพอร์ต)
+TeleportCols.Right:CreateToggle({
+    Name = "กันตก",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            StartAntiFall()
+        else
+            StopAntiFall()
+        end
+    end,
+})
+
+--=========================================================
+-- 🎯 วาร์ปไปหาผู้เล่น
+--=========================================================
+local TPSelectedPlayer = nil
+local tpOptions = {}
+
+-- ดึงรายชื่อผู้เล่น
+for _, plr in ipairs(Players:GetPlayers()) do
+    if plr ~= LocalPlayer then
+        table.insert(tpOptions, plr.Name)
+    end
+end
+
+-- Dropdown เลือกผู้เล่น
+TeleportCols.Left:CreateDropdown({
+    Name = "เลือกผู้เล่น",
+    Description = "",
+    Options = tpOptions,
+    Default = nil,
+    Callback = function(selected)
+        TPSelectedPlayer = selected
+    end,
+})
+
+-- ปุ่มวาร์ป
+TeleportCols.Left:CreateButton({
+    Name = "วาร์ปไปหาผู้เล่น",
+    Description = "",
+    Icon = "map-pin",
+    Callback = function()
+        if not TPSelectedPlayer or TPSelectedPlayer == "" then
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 3 })
+            return
+        end
+
+        local targetPlayer = Players:FindFirstChild(TPSelectedPlayer)
+        if not targetPlayer or not targetPlayer.Character then
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 3 })
+            return
+        end
+
+        local myChar = LocalPlayer.Character
+        local myRoot = myChar and myChar:FindFirstChild("HumanoidRootPart")
+        local targetRoot = targetPlayer.Character:FindFirstChild("HumanoidRootPart")
+
+        if not myRoot or not targetRoot then
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 3 })
+            return
+        end
+
+        -- 🔥 วาร์ปไปด้านหลังเป้าหมาย 3 studs
+        myRoot.CFrame = targetRoot.CFrame * CFrame.new(0, 0, 3)
+        myRoot.Velocity = Vector3.zero
+
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+    end,
+})
+
+--=========================================================
+-- ⬆️ วาร์ปขึ้นด้านบน (กำหนดความสูงเอง)
+--=========================================================
+
+local WarpUpAmount = 50 -- ค่าเริ่มต้น
+
+-- ช่องกรอกตัวเลข
+TeleportCols.Left:CreateInput({
+    Name = "ระยะความสูง",
+    Description = "",
+    Placeholder = "เช่น 50, 100",
+    Default = "50",
+    Callback = function(text)
+        local num = tonumber(text)
+        if num then
+            WarpUpAmount = num
+        end
+    end,
+})
+
+-- ปุ่มวาร์ปขึ้น
+TeleportCols.Left:CreateButton({
+    Name = "วาร์ปขึ้นด้านบน",
+    Description = "",
+    Icon = "arrow-up",
+    Callback = function()
+        local char = LocalPlayer.Character
+        local root = char and char:FindFirstChild("HumanoidRootPart")
+        if not root then return end
+
+        -- 🔥 ยกตัวขึ้นตามจำนวนที่กรอก (บวกแกน Y)
+        local targetPos = root.Position + Vector3.new(0, WarpUpAmount, 0)
+        
+        -- ใช้ CFrame เพื่อวาร์ป (รักษาองศาการหันหน้าเดิมไว้)
+        root.CFrame = CFrame.new(targetPos) * root.CFrame.Rotation
+        root.Velocity = Vector3.zero
+        
+        Window:Notify({ 
+            Title = "KRYVEX HUB", 
+            Content = "ทำงานได้สำเร็จ✅", 
+            Type = "success", 
+            Duration = 2 
+        })
+    end,
+})
+
+--=========================================================
+-- 🖱️ คลิกเทเลพอร์ต (Click Teleport Tool)
+--=========================================================
+
+local ClickTPEnabled = false
+local ClickTPTool = nil
+local ClickTPConnection = nil
+
+local function StopClickTP()
+    ClickTPEnabled = false
+    if ClickTPConnection then
+        ClickTPConnection:Disconnect()
+        ClickTPConnection = nil
+    end
+    if ClickTPTool then
+        ClickTPTool:Destroy()
+        ClickTPTool = nil
+    end
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+end
+
+local function StartClickTP()
+    ClickTPEnabled = true
+    local char = LocalPlayer.Character
+    if not char then return end
+    local backpack = LocalPlayer:FindFirstChild("Backpack")
+
+    -- 1. สร้าง Tool
+    if not ClickTPTool then
+        ClickTPTool = Instance.new("Tool")
+        ClickTPTool.Name = "KRYVEX: click teleport"
+        ClickTPTool.RequiresHandle = false -- ไม่ต้องมีที่จับ
+        ClickTPTool.CanBeDropped = false
+        ClickTPTool.Parent = backpack or char
+    end
+
+    -- 2. ฟังก์ชันเมื่อคลิก (Activated)
+    if not ClickTPConnection then
+        ClickTPConnection = ClickTPTool.Activated:Connect(function()
+            if not ClickTPEnabled then return end
+            
+            local mouse = LocalPlayer:GetMouse()
+            if not mouse.Target then return end
+            
+            local myChar = LocalPlayer.Character
+            local myRoot = myChar and myChar:FindFirstChild("HumanoidRootPart")
+            if not myRoot then return end
+
+            -- คำนวณตำแหน่งที่คลิก (ยกขึ้นมานิดนึง ไม่ให้จมพื้น)
+            local targetPos = mouse.Hit.Position + Vector3.new(0, 3, 0)
+            
+            -- 🔥 วาร์ปไปที่จุดนั้น (รักษาองศาการหันหน้าเดิม)
+            myRoot.CFrame = CFrame.new(targetPos) * myRoot.CFrame.Rotation
+            myRoot.Velocity = Vector3.zero
+            
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 2 })
+        end)
+    end
+
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+end
+
+-- 🎮 ปุ่ม Toggle ใน UI
+MainCols.Left:CreateToggle({
+    Name = "คลิกเทเลพอร์ต",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            StartClickTP()
+        else
+            StopClickTP()
+        end
+    end,
+})
+
+-- ล้างค่าทิ้งเมื่อตัวละครตาย
+LocalPlayer.CharacterAdded:Connect(function()
+    if ClickTPEnabled then
+        task.wait(0.5)
+        -- ถ้าตายแล้วไอเทมหาย ให้สร้างใหม่
+        if ClickTPTool then ClickTPTool:Destroy(); ClickTPTool = nil end
+        if ClickTPConnection then ClickTPConnection:Disconnect(); ClickTPConnection = nil end
+        StartClickTP()
+    end
+end)
+
+--=========================================================
+-- 💡 ระบบแสงและเงา
+--=========================================================
+
+-- เก็บค่าเดิมของ Lighting ไว้ (เผื่ออยากคืนค่า)
+local OriginalLighting = {
+    Brightness = Lighting.Brightness,
+    GlobalShadows = Lighting.GlobalShadows,
+    Ambient = Lighting.Ambient,
+    OutdoorAmbient = Lighting.OutdoorAmbient,
+    ClockTime = Lighting.ClockTime,
+}
+
+-- 🚫 ลบเงาออก
+MainCols.Right:CreateToggle({
+    Name = "ลบเงาออก",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            -- ลบเงา
+            Lighting.GlobalShadows = false
+            Lighting.ShadowSoftness = 0
+            
+            -- ลบ Effect ที่ไม่จำเป็น
+            for _, obj in ipairs(Lighting:GetChildren()) do
+                if obj:IsA("PostEffect") then 
+                    obj.Enabled = false 
+                end
+            end
+            
+            -- สั่งให้ทุก Part ในแมพไม่ต้อง CAST SHADOW
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("BasePart") then
+                    obj.CastShadow = false
+                end
+            end
+            
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+        else
+            -- คืนค่าเดิม
+            Lighting.GlobalShadows = OriginalLighting.GlobalShadows
+            Lighting.ShadowSoftness = 0.2
+            
+            for _, obj in ipairs(Lighting:GetChildren()) do
+                if obj:IsA("PostEffect") then 
+                    obj.Enabled = true 
+                end
+            end
+            
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("BasePart") then
+                    obj.CastShadow = true
+                end
+            end
+            
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+        end
+    end,
+})
+
+-- ☀️ เพิ่มแสง
+MainCols.Right:CreateToggle({
+    Name = "เพิ่มแสง",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            -- เพิ่มความสว่าง
+            Lighting.Brightness = 3
+            Lighting.Ambient = Color3.fromRGB(200, 200, 200)
+            Lighting.OutdoorAmbient = Color3.fromRGB(200, 200, 200)
+            
+            -- ตั้งเวลาเป็นกลางวัน
+            Lighting.ClockTime = 12
+            
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+        else
+            -- คืนค่าเดิม
+            Lighting.Brightness = OriginalLighting.Brightness
+            Lighting.Ambient = OriginalLighting.Ambient
+            Lighting.OutdoorAmbient = OriginalLighting.OutdoorAmbient
+            Lighting.ClockTime = OriginalLighting.ClockTime
+            
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+        end
+    end,
+})
+
+--=========================================================
+-- 🔭 ระบบมุมมองยืด (Stretch View)
+--=========================================================
+
+local StretchEnabled = false
+local StretchValue = 0.6 -- ค่าเริ่มต้น
+local StretchBindName = "KRYVEX_StretchView"
+
+local function StopStretch()
+    StretchEnabled = false
+    pcall(function()
+        RunService:UnbindFromRenderStep(StretchBindName)
+    end)
+    -- คืนค่ากล้องให้เป็นปกติ
+    local cam = workspace.CurrentCamera
+    if cam then
+        -- รีเซ็ต FOV กลับเป็นปกติ (เผื่อไว้)
+        cam.FieldOfView = 70 
+    end
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+end
+
+local function StartStretch()
+    StretchEnabled = true
+    pcall(function()
+        RunService:UnbindFromRenderStep(StretchBindName) -- ล้างของเก่าก่อน
+    end)
+
+    -- 🔥 ผูกฟังก์ชันเข้ากับ RenderStep (อัปเดตทุกเฟรม)
+    RunService:BindToRenderStep(StretchBindName, Enum.RenderPriority.Camera.Value + 1, function()
+        if not StretchEnabled then return end
+        local cam = workspace.CurrentCamera
+        if not cam then return end
+        
+        -- จำกัดค่าให้อยู่ระหว่าง 0.3 - 1
+        local v = math.clamp(StretchValue, 0.3, 1)
+        
+        -- ปรับ CFrame ของกล้องให้ยืดแกน Y
+        cam.CFrame = cam.CFrame * CFrame.new(0, 0, 0,
+            1, 0, 0,
+            0, v, 0,
+            0, 0, 1)
+    end)
+
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+end
+
+-- 🎮 Slider ปรับค่า (1-16) แปลงเป็น 0.3 - 1
+MainCols.Left:CreateSlider({
+    Name = "ความยืดมุมมอง",
+    Description = "",
+    Min = 1, Max = 16, Default = 6,
+    Callback = function(value)
+        -- แปลงค่าจาก 1-16 เป็น 0.3 - 1.0
+        -- สูตร: 0.3 + ((value - 1) / 15) * 0.7
+        -- ถ้า value=1 จะได้ 0.3, ถ้า value=16 จะได้ 1.0
+        StretchValue = 0.3 + ((value - 1) / 15) * 0.7
+    end,
+})
+
+-- 🎮 Toggle เปิด/ปิด
+MainCols.Left:CreateToggle({
+    Name = "มุมมองยืด",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            StartStretch()
+        else
+            StopStretch()
+        end
+    end,
+})
+
+--=========================================================
+-- 👁️ มุมมองสูง (FOV)
+--=========================================================
+
+local FOVEnabled = false
+local FOVValue = 70 -- ค่าเริ่มต้น (ปกติของ Roblox)
+local DefaultFOV = 70 -- เก็บค่าเริ่มต้นของกล้อง
+
+local function StopFOV()
+    FOVEnabled = false
+    local cam = workspace.CurrentCamera
+    if cam then
+        cam.FieldOfView = DefaultFOV
+    end
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+end
+
+local function StartFOV()
+    FOVEnabled = true
+    local cam = workspace.CurrentCamera
+    if cam then
+        cam.FieldOfView = FOVValue
+    end
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+end
+
+-- 🎮 Slider ปรับค่ามุมมอง (กว้างขึ้น)
+MainCols.Left:CreateSlider({
+    Name = "ความกว้างมุมมอง",
+    Description = "",
+    Min = 70, Max = 120, Default = 70,
+    Callback = function(value)
+        FOVValue = value
+        -- 🔥 ถ้าเปิดระบบอยู่ ให้อัปเดตกล้องทันทีที่เลื่อนสไลเดอร์
+        if FOVEnabled then
+            local cam = workspace.CurrentCamera
+            if cam then
+                cam.FieldOfView = value
+            end
+        end
+    end,
+})
+
+-- 🎮 Toggle เปิด/ปิด
+MainCols.Left:CreateToggle({
+    Name = "มุมมองสูง",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            StartFOV()
+        else
+            StopFOV()
+        end
+    end,
+})
+
+-- 🔄 คอยอัปเดต FOV ไว้ตลอด (เผื่อเกมเปลี่ยนค่าเอง)
+RunService.RenderStepped:Connect(function()
+    if FOVEnabled then
+        local cam = workspace.CurrentCamera
+        if cam and cam.FieldOfView ~= FOVValue then
+            cam.FieldOfView = FOVValue
+        end
+    end
+end)
+
+-- ล้างค่าเมื่อเกิดใหม่
+LocalPlayer.CharacterAdded:Connect(function()
+    if FOVEnabled then
+        task.wait(0.5)
+        StartFOV()
+    end
+end)
+
+--=========================================================
+-- 🕺 เล่นอีโมท (Emote Script)
+--=========================================================
+
+local EmoteLoaded = false
+
+MainCols.Right:CreateButton({
+    Name = "เล่นอีโมท",
+    Description = "",
+    Icon = "user", -- 🔥 เปลี่ยนจาก smile เป็น user
+    Callback = function()
+        if EmoteLoaded then
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 3 })
+            return
+        end
+
+        local success, err = pcall(function()
+            loadstring(game:HttpGet("https://raw.githubusercontent.com/7yd7/Hub/refs/heads/Branch/GUIS/Emotes.lua"))()
+        end)
+
+        if success then
+            EmoteLoaded = true
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 3 })
+        else
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 5 })
+        end
+    end,
+})
+
+--=========================================================
+-- 💀 เกรียน (Grean) - ฟลิง 2 ฟังก์ชัน
+--=========================================================
+
+local GreanCols = GreanTab:CreateColumns({
+    LeftTitle  = "ฟลิง",
+    RightTitle = "จิ้มคน",
+})
+
+local FlingTarget = nil
+local IsFlinging  = false
+local ClickFling  = false
+local OrigFPDH    = workspace.FallenPartsDestroyHeight
+
+-- ====== ฟลิงรอบเดียว (ยิงซ้ำ ~2.5 วินาที ให้กระเด็นจริง) ======
+local function FlingOnce(target)
+    if IsFlinging or not target then return end
+    local char  = LocalPlayer.Character
+    local hum   = char and char:FindFirstChildOfClass("Humanoid")
+    local root  = hum and hum.RootPart
+    local tchar = target.Character
+    if not (hum and root and tchar) then return end
+
+    local tHum  = tchar:FindFirstChildOfClass("Humanoid")
+    local tRoot = tHum and tHum.RootPart
+    local tHead = tchar:FindFirstChild("Head")
+    if not (tRoot or tHead) then return end
+    if tHum and tHum.Sit then
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "warning", Duration = 2 })
+        return
+    end
+
+    IsFlinging = true
+    local anchor = tRoot or tHead
+    local oldPos = root.CFrame
+    workspace.FallenPartsDestroyHeight = 0/0
+
+    if tHead then workspace.CurrentCamera.CameraSubject = tHead
+    elseif tHum then workspace.CurrentCamera.CameraSubject = tHum end
+
+    local BV = Instance.new("BodyVelocity")
+    BV.Parent   = root
+    BV.Velocity = Vector3.zero
+    BV.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+
+    pcall(function() hum:SetStateEnabled(Enum.HumanoidStateType.Seated, false) end)
+
+    local FPos = function(bp, pos, ang)
+        root.CFrame = CFrame.new(bp.Position) * pos * ang
+        pcall(function() char:SetPrimaryPartCFrame(root.CFrame) end)
+        root.Velocity    = Vector3.new(9e7, 9e8, 9e7)
+        root.RotVelocity = Vector3.new(9e8, 9e8, 9e8)
+    end
+
+    local TimeToWait = 2.5
+    local startTime  = tick()
+    local Angle      = 0
+    local tHumDir    = tHum and tHum.MoveDirection or Vector3.zero
+    local tWalkSpeed = tHum and tHum.WalkSpeed or 16
+
+    repeat
+        if not root.Parent or not anchor.Parent then break end
+        if anchor.Velocity.Magnitude < 50 then
+            Angle = Angle + 100
+            FPos(anchor, CFrame.new(0, 1.5, 0) + tHumDir * anchor.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0,-1.5, 0) + tHumDir * anchor.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0, 1.5, 0) + tHumDir * anchor.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0,-1.5, 0) + tHumDir * anchor.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0, 1.5, 0) + tHumDir, CFrame.Angles(math.rad(Angle), 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0,-1.5, 0) + tHumDir, CFrame.Angles(math.rad(Angle), 0, 0)); task.wait()
+        else
+            FPos(anchor, CFrame.new(0, 1.5,  tWalkSpeed), CFrame.Angles(math.rad(90), 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0,-1.5, -tWalkSpeed), CFrame.Angles(0, 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0, 1.5,  tWalkSpeed), CFrame.Angles(math.rad(90), 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0,-1.5, 0), CFrame.Angles(math.rad(90), 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0,-1.5, 0), CFrame.Angles(0, 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0,-1.5, 0), CFrame.Angles(math.rad(90), 0, 0)); task.wait()
+            FPos(anchor, CFrame.new(0,-1.5, 0), CFrame.Angles(0, 0, 0)); task.wait()
+        end
+    until tick() - startTime > TimeToWait
+
+    BV:Destroy()
+    pcall(function() hum:SetStateEnabled(Enum.HumanoidStateType.Seated, true) end)
+
+    if root.Parent then
+        for _ = 1, 20 do
+            root.CFrame = oldPos * CFrame.new(0, 0.5, 0)
+            pcall(function() char:SetPrimaryPartCFrame(oldPos * CFrame.new(0, 0.5, 0)) end)
+            root.Velocity, root.RotVelocity = Vector3.zero, Vector3.zero
+            task.wait()
+            if (root.Position - oldPos.Position).Magnitude < 25 then break end
+        end
+        if hum.Parent then
+            workspace.CurrentCamera.CameraSubject = hum
+            pcall(function() hum:ChangeState(Enum.HumanoidStateType.GettingUp) end)
+        end
+    end
+
+    workspace.FallenPartsDestroyHeight = OrigFPDH
+    IsFlinging = false
+end
+
+-- ====== ฟังก์ชัน 1: เลือกเป้าหมาย + ปุ่มฟลิง ======
+local function GetPlayers()
+    local list = {}
+    for _, p in ipairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer then table.insert(list, p.Name) end
+    end
+    return list
+end
+
+GreanCols.Left:CreateDropdown({
+    Name = "เลือกผู้เล่น",
+    Description = "",
+    Options = GetPlayers(),
+    Default = nil,
+    Callback = function(sel) FlingTarget = sel end,
+})
+
+GreanCols.Left:CreateButton({
+    Name = "ฟลิงเลย!",
+    Description = "",
+    Icon = "zap",
+    Callback = function()
+        if not FlingTarget or FlingTarget == "" then
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 2 })
+            return
+        end
+        local t = Players:FindFirstChild(FlingTarget)
+        if not t or not t.Character then
+            Window:Notify({ Title = "KRYVEX HUB", Content = "ไม่สำเร็จ❗", Type = "error", Duration = 2 })
+            return
+        end
+        FlingOnce(t)
+        Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 2 })
+    end,
+})
+
+-- ====== ฟังก์ชัน 2: จิ้มคน (คลิกผู้เล่นในเกม) ======
+GreanCols.Right:CreateToggle({
+    Name = "จิ้มคนที่จะเตะ",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        ClickFling = state
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "ทำงานได้สำเร็จ✅",
+            Type = state and "success" or "warning",
+            Duration = 2,
+        })
+    end,
+})
+
+local function GetPlayerFromPart(part)
+    local cur = part
+    while cur and cur ~= workspace do
+        if cur:IsA("Model") then
+            local plr = Players:GetPlayerFromCharacter(cur)
+            if plr then return plr end
+        end
+        cur = cur.Parent
+    end
+end
+
+UserInputService.InputBegan:Connect(function(input, processed)
+    if not ClickFling or processed then return end
+    if input.UserInputType ~= Enum.UserInputType.MouseButton1
+       and input.UserInputType ~= Enum.UserInputType.Touch then return end
+
+    local mouse = LocalPlayer:GetMouse()
+    local t = GetPlayerFromPart(mouse.Target)
+    if not t or t == LocalPlayer then return end
+
+    FlingOnce(t)
+    Window:Notify({ Title = "KRYVEX HUB", Content = "ทำงานได้สำเร็จ✅", Type = "success", Duration = 2 })
+end)
+
+--=========================================================
+-- 🎯 AUTO-AIM CIRCLE (ล็อกเป้าในวงกลม)
+--=========================================================
+
+local AimEnabled   = false
+local AimRadius    = 250        -- รัศมีวงกลม (พิกเซล)
+local AimCircleGui = nil
+local AimCircleFrame = nil
+local CurrentAimTarget = nil
+local AIM_BIND_NAME = "KRYVEX_AutoAim"
+
+-- 🔵 สร้างวงกลมบนจอ
+local function CreateAimCircle()
+    if AimCircleGui and AimCircleGui.Parent then return end
+
+    -- หา parent ที่ปลอดภัย
+    local parent
+    pcall(function() parent = gethui and gethui() end)
+    if not parent then pcall(function() parent = game:GetService("CoreGui") end) end
+    if not parent then parent = LocalPlayer:WaitForChild("PlayerGui") end
+
+    AimCircleGui = Instance.new("ScreenGui")
+    AimCircleGui.Name = "KRYVEX_AimCircle"
+    AimCircleGui.ResetOnSpawn = false
+    AimCircleGui.IgnoreGuiInset = true
+    AimCircleGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    AimCircleGui.Parent = parent
+
+    -- วงกลมหลัก
+    local circle = Instance.new("Frame")
+    circle.Name = "Circle"
+    circle.AnchorPoint = Vector2.new(0.5, 0.5)
+    circle.Position = UDim2.new(0.5, 0, 0.5, 0)   -- กลางจอเสมอ
+    circle.Size = UDim2.fromOffset(AimRadius * 2, AimRadius * 2)
+    circle.BackgroundTransparency = 1
+    circle.BorderSizePixel = 0
+    circle.Parent = AimCircleGui
+
+    local corner = Instance.new("UICorner")
+    corner.CornerRadius = UDim.new(1, 0)          -- มนเต็มที่ = วงกลม
+    corner.Parent = circle
+
+    local stroke = Instance.new("UIStroke")
+    stroke.Name = "CircleStroke"
+    stroke.Thickness = 2
+    stroke.Color = Color3.fromRGB(120, 255, 170)  -- เขียว = ว่าง
+    stroke.Transparency = 0.2
+    stroke.Parent = circle
+
+    -- จุดกลางจอ (crosshair)
+    local dot = Instance.new("Frame")
+    dot.Name = "CenterDot"
+    dot.AnchorPoint = Vector2.new(0.5, 0.5)
+    dot.Position = UDim2.new(0.5, 0, 0.5, 0)
+    dot.Size = UDim2.fromOffset(6, 6)
+    dot.BackgroundColor3 = Color3.fromRGB(255, 100, 100)
+    dot.BorderSizePixel = 0
+    dot.Parent = AimCircleGui
+    Instance.new("UICorner", dot).CornerRadius = UDim.new(1, 0)
+
+    AimCircleFrame = circle
+end
+
+local function UpdateAimCircleSize()
+    if AimCircleFrame and AimCircleFrame.Parent then
+        AimCircleFrame.Size = UDim2.fromOffset(AimRadius * 2, AimRadius * 2)
+    end
+end
+
+local function DestroyAimCircle()
+    if AimCircleGui and AimCircleGui.Parent then
+        AimCircleGui:Destroy()
+    end
+    AimCircleGui = nil
+    AimCircleFrame = nil
+end
+
+-- 🔍 หาผู้เล่นที่ใกล้จุดกลางจอที่สุด (ต้องอยู่ในวง)
+local function FindAimTarget()
+    local cam = workspace.CurrentCamera
+    if not cam then return nil end
+
+    local viewport = cam.ViewportSize
+    local center = Vector2.new(viewport.X / 2, viewport.Y / 2)
+
+    local bestTarget = nil
+    local bestDist = AimRadius + 1  -- เริ่มที่ขอบวง
+
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= LocalPlayer and plr.Character then
+            local hum  = plr.Character:FindFirstChildOfClass("Humanoid")
+            local head = plr.Character:FindFirstChild("Head")
+            if hum and hum.Health > 0 and head then
+                local screenPos, onScreen = cam:WorldToViewportPoint(head.Position)
+                if onScreen and screenPos.Z > 0 then
+                    local screenVec = Vector2.new(screenPos.X, screenPos.Y)
+                    local dist = (screenVec - center).Magnitude
+                    if dist <= AimRadius and dist < bestDist then
+                        bestDist = dist
+                        bestTarget = plr
+                    end
+                end
+            end
+        end
+    end
+
+    return bestTarget
+end
+
+-- 🎯 หันกล้องไปหา target (smooth lerp)
+local function AimAtTarget(target)
+    if not target or not target.Character then return end
+    local cam = workspace.CurrentCamera
+    if not cam then return end
+
+    local head = target.Character:FindFirstChild("Head")
+        or target.Character:FindFirstChild("HumanoidRootPart")
+    if not head then return end
+
+    local camPos = cam.CFrame.Position
+    local targetPos = head.Position
+    local dir = targetPos - camPos
+    if dir.Magnitude < 0.5 then return end  -- ใกล้เกินไป ไม่ต้องหมุน
+
+    local desiredCFrame = CFrame.lookAt(camPos, targetPos)
+    cam.CFrame = cam.CFrame:Lerp(desiredCFrame, 0.25)  -- 0.25 = ความเร็วหัน (ปรับได้)
+end
+
+-- ⏹️ หยุด Aim
+local function StopAim()
+    AimEnabled = false
+    pcall(function()
+        RunService:UnbindFromRenderStep(AIM_BIND_NAME)
+    end)
+    CurrentAimTarget = nil
+end
+
+-- ▶️ เริ่ม Aim
+local function StartAim()
+    if AimEnabled then return end
+    AimEnabled = true
+
+    -- รันหลัง camera controller อัปเดตแล้ว (priority Camera + 1)
+    RunService:BindToRenderStep(AIM_BIND_NAME, Enum.RenderPriority.Camera.Value + 1, function(dt)
+        if not AimEnabled then return end
+
+        local target = FindAimTarget()
+        CurrentAimTarget = target
+
+        -- เปลี่ยนสีขอบวงตามสถานะ (เขียว = ว่าง, แดง = ล็อกเป้า)
+        if AimCircleFrame then
+            local stroke = AimCircleFrame:FindFirstChild("CircleStroke")
+            if stroke then
+                if target then
+                    stroke.Color = Color3.fromRGB(255, 80, 80)
+                    stroke.Transparency = 0
+                else
+                    stroke.Color = Color3.fromRGB(120, 255, 170)
+                    stroke.Transparency = 0.2
+                end
+            end
+        end
+
+        if target then
+            AimAtTarget(target)
+        end
+    end)
+end
+
+-- 🎮 UI: Slider ปรับขนาดวง
+GreanCols.Right:CreateSlider({
+    Name = "ความกว้างวงกลม",
+    Description = "",
+    Min = 100, Max = 600, Default = 250,
+    Callback = function(value)
+        AimRadius = value
+        UpdateAimCircleSize()
+    end,
+})
+
+-- 🎮 UI: Toggle เปิด/ปิด
+GreanCols.Right:CreateToggle({
+    Name = "ล็อกเป้าในวงกลม",
+    Description = "",
+    Default = false,
+    Callback = function(state)
+        if state then
+            CreateAimCircle()
+            UpdateAimCircleSize()
+            StartAim()
+            Window:Notify({
+                Title = "KRYVEX HUB",
+                Content = "ทำงานได้สำเร็จ✅",
+                Type = "success",
+                Duration = 3,
+            })
+        else
+            StopAim()
+            DestroyAimCircle()
+            Window:Notify({
+                Title = "KRYVEX HUB",
+                Content = "ทำงานได้สำเร็จ✅",
+                Type = "warning",
+                Duration = 3,
+            })
+        end
+    end,
+})
+
+-- 🧹 Cleanup ตอนผู้เล่นออกจากเกม
+Players.PlayerRemoving:Connect(function(plr)
+    if CurrentAimTarget == plr then
+        CurrentAimTarget = nil
+    end
+end)
+
+--=========================================================
+-- เปิดแท็บแรก
+--=========================================================
+
+PlayerTab:Select()
