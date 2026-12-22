@@ -24,7 +24,7 @@ Title = "Evade",
 Subtitle = "KRYVEX HUB",
 
 -- normal / halloween / christmas / valentine / summer
-Theme = "normal",
+Theme = "christmas",
 
 -- true เปิดฉากแอนิเมชัน / false ปิด
 ThemeAnimation = true,
