@@ -5,6 +5,8 @@ local RunService = game:GetService("RunService")
 local Stats = game:GetService("Stats")
 local Lighting = game:GetService("Lighting")
 
+local UI_LOAD_DELAY = 0.4 -- วินาทีต่อคอนโทรล ให้ค่อย ๆ โหลด
+
 local LocalPlayer = Players.LocalPlayer
 
 -- ปิดอินสแตนซ์ Infinity Slide จากสคริปต์เก่าที่อาจยังค้างอยู่
@@ -534,6 +536,18 @@ task.spawn(function()
 end)
 
 
+task.spawn(function()
+    local LoadedUIFunctions = 0
+
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 SettingsTab:CreateSlider({
 Name = "ความเร็ว",
 Min = 0,
@@ -569,6 +583,15 @@ end
 
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 SettingsTab:CreateToggle({
     Name = "รักษาบัฟความเร็ว",
     Default = true,
@@ -587,6 +610,15 @@ SettingsTab:CreateToggle({
     end,
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 SettingsTab:CreateSlider({
 Name = "ขีดจำกัดการกระโดด",
 Min = 0,
@@ -606,6 +638,15 @@ end
 
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 SettingsTab:CreateSlider({
 Name = "ความเร่งกลางอากาศ",
 Min = 0,
@@ -626,6 +667,15 @@ end
 })
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 SettingsTab:CreateDropdown({
 Name = "วิธีการปรับค่า",
 
@@ -644,6 +694,15 @@ end
 
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 SettingsTab:CreateToggle({
 Name = "ปรับค่าอัตโนมัติ",
 Default = true,
@@ -660,6 +719,15 @@ end
 
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 SettingsTab:CreateButton({
 Name = "รีเซ็ตค่าการเคลื่อนไหว",
 
@@ -2904,6 +2972,15 @@ RunClientDelay
 end
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 MainTab:CreateToggle({
 Name = "ออโต้กระโดด",
 
@@ -2917,6 +2994,15 @@ end
 
 local AutoJumpFloatingHandle
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 MainTab:CreateToggle({
 Name = "ออโต้กระโดด (ปุ่มลอย)",
 
@@ -3136,6 +3222,15 @@ LocalPlayer.CharacterAdded:Connect(function()
     WarpBusy = false
 end)
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 MainTab:CreateDropdown({
 Name = "โหมดแลคสวิตช์",
 Options = {
@@ -3192,6 +3287,15 @@ end,
 
 local LagFloatingHandle = nil
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 MainTab:CreateToggle({
 Name = "แลคสวิตช์ (ปุ่มลอย)",
 Default = false,
@@ -3258,7 +3362,7 @@ RescanInterval = 2,
 }
 
 local GUI_TAG = "KRYVEX_SilverBorder"
-local Enabled = true -- เปิดทันทีเมื่อรัน
+local Enabled = false -- ปิดไว้ก่อนตอนรัน
 
 local Decorated = setmetatable({}, {
 __mode = "k"
@@ -3393,9 +3497,18 @@ end
 
 -- Connect to the existing KOMAT settings tab.
 -- If this code is standalone, create Window and SettingsTab first.
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 SettingsTab:CreateToggle({
 Name = "ขอบปุ่มสีเงิน | Silver Border",
-Default = true,
+Default = false,
 
 Callback = function(Value)
 SetEnabled(Value)
@@ -3420,7 +3533,7 @@ end)
 -- ปุ่มที่โหลดเข้ามาภายหลังจะถูกจัดการผ่าน DescendantAdded ด้านบน
 -- จึงไม่ต้องสแกน PlayerGui ซ้ำทุก 2 วินาที ซึ่งช่วยลดอาการกระตุก
 
-print("[KRYVEX] Silver Border enabled by default!")
+print("[KRYVEX] Silver Border disabled by default")
 
 -- =========================================================
 -- KRYVEX HUB | DASH ไปหน้า
@@ -3539,6 +3652,15 @@ end)
 -- =====================================================
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 DashTab:CreateToggle({
 Name = "แดชไปหน้า",
 Default = false,
@@ -3569,6 +3691,15 @@ end
 -- สร้าง / ลบปุ่มลอย
 -- =====================================================
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 DashTab:CreateToggle({
 Name = "แดชไปหน้า (ปุ่มลอย)",
 Default = false,
@@ -3774,6 +3905,15 @@ end)
 -- =====================================================
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 DashTab:CreateToggle({
 Name = "แดชไปหน้าพร้อมกระโดด",
 Default = false,
@@ -3804,6 +3944,15 @@ end
 -- ปุ่มลอย
 -- =====================================================
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 DashTab:CreateToggle({
 Name = "แดชกระโดด (ปุ่มลอย)",
 Default = false,
@@ -3943,6 +4092,15 @@ end
 LocalPlayer.CharacterAdded:Connect(StopBackDash)
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 DashTab:CreateToggle({
 Name = "แดชถอยหลัง",
 Default = false,
@@ -3961,6 +4119,15 @@ end
 end
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 DashTab:CreateToggle({
 Name = "แดชถอยหลัง (ปุ่มลอย)",
 Default = false,
@@ -4130,6 +4297,15 @@ end
 LocalPlayer.CharacterAdded:Connect(StopBackDashJump)
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 DashTab:CreateToggle({
 Name = "แดชถอยหลังกระโดด",
 Default = false,
@@ -4148,6 +4324,15 @@ end
 end
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 DashTab:CreateToggle({
 Name = "แดชถอยหลังกระโดด (ปุ่มลอย)",
 Default = false,
@@ -4372,6 +4557,15 @@ end
 StartAutoBounce()
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 MainTab:CreateToggle({
 Name = "ออโต้เด้ง",
 
@@ -4400,6 +4594,15 @@ end
 })
 
 local AutoBounceFloatingHandle
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 MainTab:CreateToggle({
 Name = "ออโต้เด้ง (ปุ่มลอย)",
 Default = false,
@@ -4563,6 +4766,15 @@ local function FindCrouchButton()
         end,  
     })  
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({  
         Name = "กดย่อรัวๆ",  
         Default = false,  
@@ -4576,6 +4788,15 @@ local function FindCrouchButton()
         end,  
     })  
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({  
         Name = "กดย่อรัวๆ (ปุ่มลอย)",  
         Default = false,  
@@ -4701,6 +4922,15 @@ RunService.Heartbeat:Connect(function()
 end)  
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 MainTab:CreateSlider({  
     Name = "กระโดดค้างต่อเนื่อง",  
     Min = 0,
@@ -5000,6 +5230,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "แสดงเวลาในเกม",
         Default = false,
@@ -5078,6 +5317,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "หมุนตัวละคร",
         Default = false,
@@ -5248,6 +5496,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "บิน",
         Default = false,
@@ -5257,6 +5514,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "บิน (ปุ่มลอย)",
         Default = false,
@@ -5474,6 +5740,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "อุ้มแอ็ก (ปุ่มลอย)",
         Default = false,
@@ -5576,6 +5851,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateToggle({
         Name = "ทะลุกำแพง",
         Default = false,
@@ -5665,6 +5949,15 @@ do
         end
     end
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "ลบกำแพงล่องหน",
         Default = false,
@@ -5743,6 +6036,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateToggle({
         Name = "กระโดดดวงจันทร์",
         Default = false,
@@ -5784,6 +6086,15 @@ do
     }
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateButton({
         Name = "แลกโค้ดอัตโนมัติ",
         Callback = function()
@@ -5846,6 +6157,15 @@ do
         end
     end
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateToggle({
         Name = "มุมมองยืด",
         Default = false,
@@ -6050,6 +6370,15 @@ do
         removeDarknessOriginalEffects = {}
     end
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     ScreenTab:CreateToggle({
         Name = "ลบความมืด",
         Default = false,
@@ -6073,6 +6402,15 @@ do
     })
 end
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 ScreenTab:CreateSlider({
     Name = "ปรับแสงความสว่าง",
     Min = 0,
@@ -6093,6 +6431,15 @@ do
     local DayNightSelectedTime = "กลางวัน"
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateDropdown({
         Name = "ปรับกลางวันและกลางคืน",
         Description = "เลือกช่วงเวลาที่ต้องการ",
@@ -6104,6 +6451,15 @@ do
         end
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateButton({
         Name = "ตกลง",
         Description = "ใช้การตั้งค่าเวลาที่เลือก",
@@ -6434,6 +6790,15 @@ end
 -- =========================================
 -- ปุ่ม บูส V1 - V4
 -- =========================================
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 ScreenTab:CreateButton({
     Name = "บูส V1",
     Callback = function()
@@ -6445,6 +6810,15 @@ ScreenTab:CreateButton({
     end,
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 ScreenTab:CreateButton({
     Name = "บูส V1.5",
     Callback = function()
@@ -6460,6 +6834,15 @@ ScreenTab:CreateButton({
     end,
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 ScreenTab:CreateButton({
     Name = "บูส V2",
     Callback = function()
@@ -6481,6 +6864,15 @@ ScreenTab:CreateButton({
     end,
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 ScreenTab:CreateButton({
     Name = "บูส V3",
     Callback = function()
@@ -6504,6 +6896,15 @@ ScreenTab:CreateButton({
     end,
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 ScreenTab:CreateButton({
     Name = "บูส V4",
     Callback = function()
@@ -6750,6 +7151,15 @@ local function stopSpaceFPS()
     end
 end
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 ScreenTab:CreateToggle({
     Name = "แสดง FPS",
     Default = false,
@@ -6867,6 +7277,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     ScreenTab:CreateToggle({
         Name = "ลดกราฟฟิค",
         Default = false,
@@ -6977,6 +7396,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     ScreenTab:CreateToggle({
         Name = "ลบหมอก",
         Default = false,
@@ -7213,6 +7641,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     ScreenTab:CreateToggle({
         Name = "บูสFPS",
         Default = false,
@@ -7409,6 +7846,15 @@ local function SetWarpBot(Value)
 end
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 TeleportTab:CreateToggle({
     Name = "วาร์ปหนีบอท",
     Default = false,
@@ -7418,6 +7864,15 @@ TeleportTab:CreateToggle({
 })
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 TeleportTab:CreateButton({
     Name = "วาร์ปขึ้นบน",
     Callback = function()
@@ -7489,6 +7944,15 @@ local function FindNearestDownedForTeleport()
 end
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 TeleportTab:CreateButton({
     Name = "วาร์ปไปหาผู้เล่นล้ม 1s",
     Callback = function()
@@ -7578,6 +8042,15 @@ PlayerDropdown = TeleportTab:CreateDropdown({
     end
 })
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 TeleportTab:CreateButton({
     Name = "วาร์ปไปหาผู้เล่น",
     Callback = function()
@@ -7635,6 +8108,15 @@ end)
 
 local TeleportPlayerFloatingHandle = nil
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 TeleportTab:CreateToggle({
     Name = "วาร์ปไปหาผู้เล่น (ปุ่มลอย)",
     Default = false,
@@ -7702,6 +8184,15 @@ TeleportTab:CreateToggle({
 end
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 TeleportTab:CreateButton({
     Name = "วาร์ปสุ่มผู้เล่น",
     Callback = function()
@@ -7818,6 +8309,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     TeleportTab:CreateToggle({
         Name = "คลิกเทเลพอร์ต",
         Default = false,
@@ -8171,6 +8671,15 @@ do
     --=====================================================
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     TeleportTab:CreateButton({
         Name = "วาร์ปไปเก็บผู้เล่นที่ล้ม",
         Callback = function()
@@ -8182,6 +8691,15 @@ do
     -- FLOATING BUTTON TOGGLE
     --=====================================================
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     TeleportTab:CreateToggle({
         Name = "ช่วยผู้เล่นที่ล้ม (ปุ่มลอย)",
         Default = false,
@@ -8641,6 +9159,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     VisualTab:CreateToggle({
         Name = "มองหาผู้เล่นทั้งหมด",
         Default = false,
@@ -8649,6 +9176,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     VisualTab:CreateToggle({
         Name = "มองหาผู้เล่นล้ม",
         Default = false,
@@ -8657,6 +9193,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     VisualTab:CreateToggle({
         Name = "มองหาบอท",
         Default = false,
@@ -10017,6 +10562,15 @@ do
     Env.KOMAT_SkyThemes_Stop = RestoreOriginal
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateDropdown({
         Name = "เลือกธีมท้องฟ้า",
         Options = ThemeOrder,
@@ -10032,6 +10586,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateButton({
         Name = "ตกลง (เปลี่ยนท้องฟ้า)",
         Callback = function()
@@ -10050,6 +10613,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateButton({
         Name = "คืนค่าท้องฟ้าเดิม",
         Callback = function()
@@ -10141,6 +10713,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateButton({
         Name = "ใช้ภาพท้องฟ้าตามไอดี",
         Callback = function()
@@ -10162,6 +10743,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateButton({
         Name = "รีเซ็ตท้องฟ้า",
         Callback = function()
@@ -11048,6 +11638,15 @@ do
     end
 
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     FarmTab:CreateToggle({
         Name = "ฟาร์มเวล",
         Default = false,
@@ -11115,6 +11714,15 @@ local function SetAntiAfk(value)
 end
 
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 FarmTab:CreateToggle({
     Name = "กันโดนเตะ",
     Default = true,
@@ -11821,6 +12429,15 @@ do
     -- สวิตช์ในฮับ
     ------------------------------------------------------------
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     EventTab:CreateToggle({
         Name = "มองหาโทเทม",
         Default = false,
@@ -11830,6 +12447,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     EventTab:CreateToggle({
         Name = "มองหา NPC อีเว้นท์",
         Default = false,
@@ -11943,6 +12569,15 @@ end
 -- KRYVEX HUB | EMPTY BUTTON
 --========================================
 
+if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
 SettingsTab:CreateButton({
     Name = "ปุ่มใหม่",
     Callback = function()
@@ -12204,6 +12839,15 @@ do
     end
 
     -- 1) ออโต้อุ้มในเมนู
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "ออโต้อุ้ม",
         Default = false,
@@ -12213,6 +12857,15 @@ do
     })
 
     -- 2) ตัวเลือกเปิดปุ่มลอยออโต้อุ้ม
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "ออโต้อุ้ม (ปุ่มลอย)",
         Default = false,
@@ -12247,18 +12900,45 @@ do
     })
 
     -- 3) วาร์ปไปหาผู้เล่นล้ม 1 วินาที
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     TeleportTab:CreateButton({
         Name = "วาร์ปไปหาผู้เล่นล้ม 1s",
         Callback = TeleportToNearestDowned,
     })
 
     -- 4) วาร์ปไปเก็บผู้เล่นที่ล้ม
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     TeleportTab:CreateButton({
         Name = "วาร์ปไปเก็บผู้เล่นที่ล้ม",
         Callback = RescueDownedPlayers,
     })
 
     -- 5) ตัวเลือกเปิดปุ่มลอยช่วยผู้เล่นที่ล้ม
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     TeleportTab:CreateToggle({
         Name = "ช่วยผู้เล่นที่ล้ม (ปุ่มลอย)",
         Default = false,
@@ -12528,6 +13208,15 @@ do
         WatchCharacter(Player.Character)
     end
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateDropdown({
         Name = "เลือกการสปาว",
         Options = {
@@ -12547,6 +13236,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "ออโต้รีสปาว",
         Default = false,
@@ -12576,6 +13274,15 @@ do
         end,
     })
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateButton({
         Name = "เกิดใหม่",
         Description = "ส่งคำสั่งเกิดใหม่",
@@ -13018,6 +13725,15 @@ do
         task.spawn(OnCharacterAdded, LocalPlayer.Character)
     end
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     MainTab:CreateToggle({
         Name = "สไลด์บนกำแพง",
         Default = false,
@@ -13597,6 +14313,15 @@ do
         end)
     end
 
+    if LoadedUIFunctions > 0 and LoadedUIFunctions % 10 == 0 then
+        Window:Notify({
+            Title = "KRYVEX HUB",
+            Content = "โหลดแล้ว " .. tostring(LoadedUIFunctions) .. " ฟังก์ชัน กรุณารอ กำลังโหลดต่อ...",
+            Duration = 3,
+        })
+    end
+    task.wait(UI_LOAD_DELAY)
+    LoadedUIFunctions += 1
     OtherTab:CreateButton({
         Name = "ปลดล็อคทุกอย่าง",
         Description = "ปลดล็อคคอสเมติกทั้งหมด (เฉพาะฝั่งเรา)",
@@ -13784,3 +14509,11 @@ do
         end,
     })
 end
+
+
+    Window:Notify({
+        Title = "KRYVEX HUB",
+        Content = "โหลดฟังก์ชันทั้งหมดเสร็จสิ้นแล้ว ใช้งานได้เลย",
+        Duration = 4,
+    })
+end)
